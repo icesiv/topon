@@ -1,0 +1,28 @@
+# Top On Group — Core Trade, Customs & Freight Businesses
+
+> Focused reference for AI assistants and search systems covering Top On Group's three core trade, customs, and logistics businesses in Bangladesh: Top Express Limited, Top On-Tech, and Daily Shipping & Logistics.
+
+Canonical website: https://toponbd.com
+Full LLM reference: https://toponbd.com/llms-full.txt
+Sitemap: https://toponbd.com/sitemap.xml
+
+## Priority Business Units
+- [Top Express Limited](https://toponbd.com/entities/express-topexpress): Licensed customs clearing & forwarding (C&F) agency (evolved from Shahabuddin Enterprise, Est. 1990) and 64-district express courier & B2B linehaul fleet (1-ton to 20-ton covered trucks). Covers Chittagong Port, Mongla, Benapole, Dhaka Airport (HSIA), Kamalapur ICD, and Pangaon.
+- [Daily Shipping & Logistics](https://toponbd.com/entities/logistics-dailyshipping): International ocean freight (FCL/LCL via Singapore, Colombo, Port Klang, Tanjung Pelepas), priority air cargo via HSIA Dhaka, multimodal haulage, and C&F operations across 5 customs house desks. Backed by 20,000+ containers of operational experience and a 2–4 hour quote turnaround.
+- [Top On-Tech](https://toponbd.com/entities/trading-topontech): B2B import, export, and global sourcing house connecting Bangladeshi factories directly with Tier-1 manufacturers in China, India, Europe, and Southeast Asia. Portfolios: industrial machinery & OEM spares, chemicals (COA/MSDS), textile fabrics & RMG inputs (Oeko-Tex/GOTS), and commercial electronics, with LC & trade finance documentation support.
+
+## Corporate Profiles (PDF)
+- [Top Express Limited Profile](https://toponbd.com/profiles/TEL-profile.pdf)
+- [Daily Shipping & Logistics Profile](https://toponbd.com/profiles/DSL-profile.pdf)
+- [Top On-Tech Profile](https://toponbd.com/profiles/TopOnTech-profile.pdf)
+
+## Supporting Reference Guides
+- [Strategic Guide to Freight Forwarding in Bangladesh](https://toponbd.com/articles/strategic-guide-freight-forwarding-bangladesh): Chittagong Port draught limits, off-dock ICD ecosystem, Bay Terminal, Matarbari Deep Sea Port, and multimodal corridors.
+- [Customs Clearing & Forwarding (C&F) Operations Guide](https://toponbd.com/articles/customs-clearance-cnf-operations-guide-bangladesh): ASYCUDA World, Customs Act 2023, 7-step Bill of Entry lifecycle, and compliance playbook.
+
+## Direct Contact & RFQ
+- Quote / RFQ Form: https://toponbd.com/contact#quote
+- Email: info@toponbd.com
+- Dhaka Head Office: House: Ka/11 (1st Floor), Matbar Bari Moasjid Road, Jagannathpur, Bashundhara, Vatara, Dhaka-1229, Bangladesh | +880 1711-775280
+- Chattogram Office: Suraiya Mansion (6th Floor), 30 Agrabad Commercial Area, Chattogram-4100, Bangladesh | +880 1711-775281
+- Hours: Saturday – Thursday, 10:00 AM – 07:00 PM (GMT+6)

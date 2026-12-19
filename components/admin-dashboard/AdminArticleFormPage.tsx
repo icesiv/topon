@@ -98,6 +98,9 @@ export default function AdminArticleFormPage({ articleId }: AdminArticleFormPage
 
       const res = await fetch("/api/admin/upload-article-image", {
         method: "POST",
+        headers: {
+          "x-admin-location": window.location.pathname + window.location.search,
+        },
         body: uploadData,
       });
 
@@ -262,7 +265,7 @@ export default function AdminArticleFormPage({ articleId }: AdminArticleFormPage
         setArticlesList(normalizedList);
         setSaveStatus({
           type: "success",
-          message: `Article "${updatedArticle.title}" saved successfully to Firebase!`,
+          message: `Article "${updatedArticle.title}" saved successfully to SQLite!`,
         });
         // If it was new, update URL seamlessly
         if (isNew) {

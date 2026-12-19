@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { extractRequestMeta, requireAuth } from "@/lib/server/auth";
+import { recordMediaUpload, writeAuditLog } from "@/lib/server/repositories";
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if ("response" in auth) return auth.response;
+  const meta = extractRequestMeta(req);
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
@@ -45,9 +51,33 @@ export async function POST(req: NextRequest) {
         ? `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`
         : `${(sizeBytes / 1024).toFixed(0)} KB`;
 
+    const downloadUrl = `/profiles/${uniqueFilename}`;
+    const mediaId = `med_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+    recordMediaUpload({
+      id: mediaId,
+      fileName: uniqueFilename,
+      filePath: path.join(uploadDir, uniqueFilename),
+      downloadUrl,
+      folder: "profiles",
+      mimeType: "application/pdf",
+      sizeBytes,
+      createdBy: auth.user.email,
+    });
+
+    writeAuditLog({
+      user: auth.user,
+      action: "UPLOAD",
+      entityType: "companyProfiles",
+      entityId: mediaId,
+      summary: `Uploaded PDF profile "${file.name}" (${sizeFormatted}).`,
+      details: { downloadUrl, filename: file.name, sizeBytes },
+      meta,
+    });
+
     return NextResponse.json({
       success: true,
-      downloadUrl: `/profiles/${uniqueFilename}`,
+      downloadUrl,
       filename: file.name,
       sizeBytes,
       sizeFormatted,

@@ -2,35 +2,159 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import DailyShippingHeroSlider from "@/components/DailyShippingHeroSlider";
+import EntityBreadcrumb from "@/components/EntityBreadcrumb";
+import EntityFaqSection, { EntityFaqItem } from "@/components/EntityFaqSection";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 import {
   Ship,
   Anchor,
   FileCheck2,
-  Globe,
   Truck,
-  ShieldCheck,
   CheckCircle2,
-  Clock,
-  MapPin,
   ArrowRight,
   Plane,
   Sparkles,
   Phone,
   Mail,
   Building2,
+  FileDown,
+  BookOpen,
+  Globe2,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Daily Shipping & Logistics | Freight Forwarding & C&F Operations",
+const PAGE_PATH = "/entities/logistics-dailyshipping";
+const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Daily Shipping & Logistics — Freight & C&F in Bangladesh",
   description:
-    "Daily Shipping & Logistics is the elite freight forwarding and customs clearance (C&F) arm of Top On Group in Bangladesh. Managing 20,000+ containers with zero demurrage compliance.",
+    "Ocean freight (FCL/LCL), air cargo, multimodal haulage & C&F clearance across 5 Bangladesh customs desks. 20,000+ containers managed, 2–4h quotes.",
+  path: PAGE_PATH,
+  absoluteTitle: true,
+  image: "/images/dailyshipping_hero.jpg",
+  imageAlt:
+    "Daily Shipping & Logistics — Ocean freight forwarding, air cargo, and C&F clearance at Chittagong Port",
   keywords: [
     "Daily Shipping & Logistics",
-    "Bangladesh Freight Forwarding",
+    "Freight Forwarding Company Bangladesh",
+    "Ocean Freight FCL LCL Bangladesh",
+    "Chittagong Port Freight Forwarder",
+    "Air Cargo Logistics Dhaka HSIA",
     "Customs Clearing C&F Chittagong",
-    "Ocean Freight FCL LCL Dhaka",
-    "Air Cargo Logistics Bangladesh",
-    "Trade Compliance & Port Handling",
+    "Multimodal Logistics Bangladesh",
+    "Off-Dock ICD Chittagong",
+    "Top On Group",
+  ],
+});
+
+const DAILY_SHIPPING_FAQS: EntityFaqItem[] = [
+  {
+    question: "What freight forwarding services does Daily Shipping & Logistics offer?",
+    answer:
+      "Daily Shipping & Logistics provides ocean freight (FCL & LCL, reefer, open-top, and hazardous cargo), priority air freight cargo via HSIA Dhaka, licensed customs clearing & brokerage (C&F), off-dock ICD coordination, and GPS-tracked inland road haulage across Bangladesh.",
+  },
+  {
+    question: "Which customs houses does Daily Shipping & Logistics operate at?",
+    answer:
+      "Daily Shipping & Logistics operates 5 active customs house desks in Bangladesh: (1) Customs House, Airport, Dhaka (HSIA Cargo Village), (2) Customs House, Chattogram (Chittagong Port & off-docks), (3) Customs House ICD, Dhaka (Kamalapur), (4) Customs House, Pangaon, Dhaka (PICT), and (5) Customs House Benapole, Jashore, alongside Mongla Port coverage.",
+  },
+  {
+    question: "Which transshipment hubs connect Daily Shipping's ocean freight lanes?",
+    answer:
+      "Ocean container shipments connect Chittagong Port with major global sea lanes across Asia, Europe, and the Americas via transshipment hubs in Singapore, Colombo, Port Klang, and Tanjung Pelepas, with peak-season space allocations.",
+  },
+  {
+    question: "How fast can I get a freight or customs clearance quotation?",
+    answer:
+      "Daily Shipping & Logistics offers a 2–4 hour quote turnaround guarantee for FCL/LCL ocean slots, air cargo bookings, and customs clearance inquiries. Call +880 1711-775280, email info@toponbd.com, or submit your RFQ at https://toponbd.com/contact#quote.",
+  },
+  {
+    question: "How much operational experience backs Daily Shipping & Logistics?",
+    answer:
+      "The team brings operational experience managing 20,000+ containers across Bangladesh's ports, applying zero-demurrage document pre-checks, advance Bill of Entry filing, and HS Code tariff audits to maintain full customs compliance.",
+  },
+];
+
+const entityJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${PAGE_URL}#organization`,
+      name: "Daily Shipping & Logistics",
+      url: PAGE_URL,
+      logo: `${SITE_URL}/images/logo/dsl.png`,
+      image: `${SITE_URL}/images/dailyshipping_hero.jpg`,
+      email: "info@toponbd.com",
+      telephone: "+8801711775280",
+      description:
+        "International freight forwarding and C&F customs operations arm of Top On Group in Bangladesh, offering ocean freight (FCL/LCL), air cargo, multimodal haulage, and zero-demurrage clearance backed by 20,000+ containers of experience.",
+      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+      areaServed: [
+        { "@type": "Country", name: "Bangladesh" },
+        { "@type": "City", name: "Dhaka" },
+        { "@type": "City", name: "Chattogram" },
+        { "@type": "City", name: "Mongla" },
+        { "@type": "City", name: "Benapole" },
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Suraiya Mansion (6th Floor), 30 Agrabad Commercial Area",
+        addressLocality: "Chattogram",
+        postalCode: "4100",
+        addressCountry: "BD",
+      },
+      knowsAbout: [
+        "International Ocean Freight (FCL/LCL)",
+        "Air Cargo Freight (HSIA Dhaka)",
+        "Customs Clearing & Forwarding (C&F)",
+        "Chittagong Port Off-Dock ICD Operations",
+        "HS Code Tariff Valuation & NBR Compliance",
+        "Multimodal Inland Container Haulage",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Daily Shipping & Logistics Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Ocean Freight Forwarding (FCL & LCL)",
+              description:
+                "Full Container Load and Less than Container Load bookings across Asia, Europe, and the Americas via Singapore, Colombo, and Tanjung Pelepas.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Customs Clearing & Brokerage (C&F)",
+              description:
+                "Zero-demurrage clearance across Dhaka Airport, Chattogram Port, Kamalapur ICD, Pangaon ICT, Benapole, and Mongla.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Air Freight Cargo Logistics",
+              description:
+                "Priority belly-hold, freighter charter, and next-flight-out express air cargo via HSIA Dhaka.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Inland Haulage & Multimodal Transport",
+              description:
+                "GPS-tracked prime movers and heavy-lift low-bed trailers linking ports to EPZs and factories.",
+            },
+          },
+        ],
+      },
+    },
   ],
 };
 
@@ -84,17 +208,31 @@ export default function DailyShippingPage() {
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 bg-slate-50 text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(entityJsonLd) }}
+      />
+
       {/* 1. Full-Width Hero Slider */}
       <DailyShippingHeroSlider />
 
-      {/* 2. On-Ground Port C&F Team Banner */}
+      {/* Breadcrumb Navigation */}
+      <EntityBreadcrumb
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Group Entities", path: "/entities" },
+          { name: "Daily Shipping & Logistics", path: PAGE_PATH },
+        ]}
+      />
+
+      {/* 2. On-Ground Port C&F Team Banner with Single Semantic H1 */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 relative rounded-2xl overflow-hidden shadow-xl border border-slate-200">
             <div className="relative h-80 sm:h-96 w-full">
               <Image
                 src="/images/customs_cnf.jpg"
-                alt="Daily Shipping Bangladeshi customs clearance officers at Chittagong Port terminal"
+                alt="Daily Shipping & Logistics customs clearance officers at Chittagong Port terminal"
                 fill
                 quality={80}
                 sizes="(max-width: 768px) 100vw, 600px"
@@ -117,11 +255,11 @@ export default function DailyShippingPage() {
             <span className="text-xs font-bold text-[#0B2240] uppercase tracking-wider bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
               Port Mastery &amp; Compliance
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B2240]">
-              Zero-Demurrage Strategy Across All Bangladesh Ports
-            </h2>
+            <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B2240] leading-tight">
+              Daily Shipping &amp; Logistics: Freight Forwarding &amp; C&amp;F in Bangladesh
+            </h1>
             <p className="text-slate-600 text-sm leading-relaxed">
-              With dedicated operational desks at Chittagong Port, Mongla Port, and Dhaka ICD Kamalapur, Daily Shipping &amp; Logistics executes advance bill-of-entry filing, HS Code tariff verification, and expedited vessel unloading to eliminate port detention charges.
+              With dedicated operational desks across <strong>Chittagong Port, Mongla Port, Dhaka Airport (HSIA), Kamalapur ICD, Pangaon ICT, and Benapole</strong>, Daily Shipping &amp; Logistics coordinates ocean freight (FCL/LCL), air cargo, advance Bill of Entry filing, and HS Code tariff verification to minimize port detention and demurrage.
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-xs pt-2">
@@ -133,6 +271,25 @@ export default function DailyShippingPage() {
                 <div className="font-bold text-[#0B2240] text-sm">100%</div>
                 <div className="text-[11px] text-slate-600 font-medium">Customs Compliance</div>
               </div>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact#quote"
+                className="px-5 py-2.5 rounded-xl bg-[#0B2240] hover:bg-brand-navyDark text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center space-x-2"
+              >
+                <span>Request Freight Quote</span>
+                <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
+              </Link>
+              <a
+                href="/profiles/DSL-profile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B2240] font-semibold text-xs inline-flex items-center space-x-2 transition-colors border border-slate-200"
+              >
+                <FileDown className="w-3.5 h-3.5 text-brand-goldDark" />
+                <span>Company Profile (PDF)</span>
+              </a>
             </div>
           </div>
         </div>
@@ -169,8 +326,8 @@ export default function DailyShippingPage() {
 
                 <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-700">
                   {srv.features.map((f, fIdx) => (
-                    <div key={fIdx} className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <div key={fIdx} className="flex items-start space-x-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
                       <span>{f}</span>
                     </div>
                   ))}
@@ -184,7 +341,6 @@ export default function DailyShippingPage() {
       {/* 4. Strategic Customs Houses & Freight Quotation */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#040D1A] rounded-3xl p-8 sm:p-12 lg:p-14 text-white border border-brand-gold/30 shadow-2xl relative overflow-hidden">
-          {/* Subtle Ambient Backdrops */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -301,7 +457,6 @@ export default function DailyShippingPage() {
                 </p>
               </div>
 
-              {/* Fast Highlights */}
               <div className="space-y-2 text-xs text-slate-200 border-y border-white/10 py-4">
                 <div className="flex items-center space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -317,7 +472,6 @@ export default function DailyShippingPage() {
                 </div>
               </div>
 
-              {/* Instant Call / Email Hotlines */}
               <div className="space-y-2 text-xs">
                 <a
                   href="tel:+8801711775280"
@@ -346,7 +500,6 @@ export default function DailyShippingPage() {
                 </a>
               </div>
 
-              {/* Action Button */}
               <Link
                 href="/contact#quote"
                 className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-gold via-brand-goldLight to-brand-gold text-brand-navy font-bold text-xs uppercase tracking-wider shadow-gold hover:shadow-xl transition-all flex items-center justify-center space-x-2 group"
@@ -358,6 +511,52 @@ export default function DailyShippingPage() {
           </div>
         </div>
       </section>
+
+      {/* 5. Related Guides & Sister Entities */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <Link
+            href="/articles/strategic-guide-freight-forwarding-bangladesh"
+            className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-brand-gold/60 shadow-xs hover:shadow-md transition-all group space-y-2"
+          >
+            <BookOpen className="w-5 h-5 text-brand-goldDark" />
+            <div className="text-sm font-bold text-[#0B2240] font-serif">Freight Forwarding Guide</div>
+            <p className="text-xs text-slate-600">Chittagong Port, Bay Terminal &amp; multimodal corridors.</p>
+          </Link>
+          <Link
+            href="/articles/customs-clearance-cnf-operations-guide-bangladesh"
+            className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-brand-gold/60 shadow-xs hover:shadow-md transition-all group space-y-2"
+          >
+            <FileCheck2 className="w-5 h-5 text-brand-goldDark" />
+            <div className="text-sm font-bold text-[#0B2240] font-serif">C&amp;F Operations Playbook</div>
+            <p className="text-xs text-slate-600">ASYCUDA World, Customs Act 2023 &amp; Bill of Entry steps.</p>
+          </Link>
+          <Link
+            href="/entities/express-topexpress"
+            className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-brand-gold/60 shadow-xs hover:shadow-md transition-all group space-y-2"
+          >
+            <Truck className="w-5 h-5 text-brand-goldDark" />
+            <div className="text-sm font-bold text-[#0B2240] font-serif">Top Express Limited</div>
+            <p className="text-xs text-slate-600">Licensed C&amp;F heritage &amp; 64-district express fleet.</p>
+          </Link>
+          <Link
+            href="/entities/trading-topontech"
+            className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-brand-gold/60 shadow-xs hover:shadow-md transition-all group space-y-2"
+          >
+            <Globe2 className="w-5 h-5 text-brand-goldDark" />
+            <div className="text-sm font-bold text-[#0B2240] font-serif">Top On-Tech</div>
+            <p className="text-xs text-slate-600">Industrial machinery, chemical &amp; OEM global sourcing.</p>
+          </Link>
+        </div>
+      </section>
+
+      {/* 6. FAQ Section (with matching FAQPage JSON-LD) */}
+      <EntityFaqSection
+        groupName="daily-shipping"
+        heading="Daily Shipping & Logistics — Frequently Asked Questions"
+        subheading="Key details on our ocean freight lanes, air cargo, 5 customs house desks, and turnaround commitments."
+        faqs={DAILY_SHIPPING_FAQS}
+      />
     </div>
   );
 }

@@ -10,6 +10,7 @@ import {
   Camera,
   Building2,
   Users,
+  ClipboardList,
   Database,
   Menu,
   X,
@@ -279,7 +280,19 @@ export default function AdminSidebar({
                   </span>
                 </button>
 
-                {/* Tab: System & Firebase */}
+                {/* Tab: Activity Log */}
+                <button
+                  onClick={() => handleSelectTab("logs")}
+                  className={`w-full flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${activeTab === "logs"
+                    ? "bg-brand-gold text-brand-navy font-bold shadow-gold"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    }`}
+                >
+                  <ClipboardList className="w-4 h-4" />
+                  <span>Log</span>
+                </button>
+
+                {/* Tab: System & SQLite */}
                 <button
                   onClick={() => handleSelectTab("system")}
                   className={`w-full flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${activeTab === "system"
@@ -288,7 +301,7 @@ export default function AdminSidebar({
                     }`}
                 >
                   <Database className="w-4 h-4" />
-                  <span>Firebase Status</span>
+                  <span>SQLite Status</span>
                 </button>
               </>
             )}

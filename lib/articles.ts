@@ -1,6 +1,11 @@
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export interface Article {
   id: string;
@@ -211,47 +216,12 @@ With licensed customs operations spanning **Chittagong, Dhaka Airport, Kamalapur
   },
 ];
 
-const SETTINGS_COLLECTION = "settings";
-const ARTICLES_DOC = "articles";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${ARTICLES_DOC}`;
-const LOCAL_STORAGE_KEY = "topon_articles";
+const CACHE_KEY = "sqlite:articles";
 const EVENT_NAME = "topon_articles_changed";
-
-function getLocalArticles(): Article[] | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    }
-  } catch {
-    // Ignore localStorage read errors
-  }
-  return null;
-}
-
-function setLocalArticles(articles: Article[], broadcast: boolean = false): void {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(articles));
-    if (broadcast) {
-      window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: articles }));
-    }
-  } catch {
-    // Ignore localStorage write errors
-  }
-}
 
 export function getArticlesSync(): Article[] {
   const cached = getCached<Article[]>(CACHE_KEY);
   if (cached && cached.length > 0) return cached;
-
-  const local = getLocalArticles();
-  if (local && local.length > 0) return local;
-
   return DEFAULT_ARTICLES;
 }
 
@@ -261,52 +231,14 @@ export async function fetchArticles(useCache: boolean = true): Promise<Article[]
     if (cached && cached.length > 0) return cached;
   }
 
-  const local = getLocalArticles();
-  if (local && local.length > 0) {
-    setCache(CACHE_KEY, local, 120000);
-    // If offline or fast render, return local
+  const data = await apiGetResource<Article[]>("articles");
+  if (Array.isArray(data) && data.length > 0) {
+    const activeArticles = data.filter((a) => a.status !== "archived");
+    setCache(CACHE_KEY, activeArticles, 120000);
+    return activeArticles;
   }
 
-  if (!isFirebaseConfigured() || !db) {
-    return local || DEFAULT_ARTICLES;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, ARTICLES_DOC);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && Array.isArray(snap.data()?.articles) && snap.data()?.articles.length > 0) {
-      const activeArticles = (snap.data().articles as Article[]).filter(
-        (a) => a.status !== "archived"
-      );
-      setCache(CACHE_KEY, activeArticles, 120000);
-      setLocalArticles(activeArticles, false);
-      return activeArticles;
-    } else {
-      // If doc does not exist yet in Firestore, auto-seed DEFAULT_ARTICLES to Firestore
-      try {
-        await setDoc(
-          docRef,
-          {
-            articles: DEFAULT_ARTICLES,
-            updatedAt: new Date().toISOString(),
-            updatedBy: "system_init",
-            status: "published",
-            isDeleted: false,
-          },
-          { merge: true }
-        );
-        setCache(CACHE_KEY, DEFAULT_ARTICLES, 120000);
-        setLocalArticles(DEFAULT_ARTICLES, false);
-        return DEFAULT_ARTICLES;
-      } catch (seedErr) {
-        console.warn("Could not auto-seed articles in Firestore:", seedErr);
-      }
-    }
-  } catch (err) {
-    console.error("Error fetching articles from Firestore, using fallback:", err);
-  }
-
-  return local || DEFAULT_ARTICLES;
+  return DEFAULT_ARTICLES;
 }
 
 export async function fetchArticleBySlug(
@@ -314,75 +246,41 @@ export async function fetchArticleBySlug(
   useCache: boolean = true
 ): Promise<Article | null> {
   const articles = await fetchArticles(useCache);
-  const found = articles.find((a) => a.slug === slug);
-  return found || null;
+  return articles.find((a) => a.slug === slug) || null;
 }
 
 export function subscribeArticles(
   onUpdate: (articles: Article[]) => void
 ): Unsubscribe | null {
-  // 1. Emit instantaneous local/cached data
-  const initial = getArticlesSync();
-  onUpdate(initial);
+  onUpdate(getArticlesSync());
 
-  // 2. Cross-component & cross-tab synchronization
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  let active = true;
+
+  fetchArticles(false).then((items) => {
+    if (active) onUpdate(items);
+  });
+
   const handleLocalChange = (e: Event) => {
     const customEvt = e as CustomEvent<Article[]>;
     if (customEvt.detail && Array.isArray(customEvt.detail)) {
       setCache(CACHE_KEY, customEvt.detail, 120000);
       onUpdate(customEvt.detail);
     } else {
-      const updated = getArticlesSync();
-      onUpdate(updated);
+      fetchArticles(false).then((items) => {
+        if (active) onUpdate(items);
+      });
     }
   };
 
-  if (typeof window !== "undefined") {
-    window.addEventListener(EVENT_NAME, handleLocalChange);
-    window.addEventListener("storage", handleLocalChange);
-  }
-
-  let firestoreUnsub: Unsubscribe | null = null;
-
-  if (isFirebaseConfigured() && db) {
-    try {
-      const docRef = doc(db, SETTINGS_COLLECTION, ARTICLES_DOC);
-      firestoreUnsub = onSnapshot(
-        docRef,
-        (snap) => {
-          if (
-            snap.exists() &&
-            Array.isArray(snap.data()?.articles) &&
-            snap.data()?.articles.length > 0
-          ) {
-            const activeArticles = (snap.data().articles as Article[]).filter(
-              (a) => a.status !== "archived"
-            );
-            setCache(CACHE_KEY, activeArticles, 120000);
-            setLocalArticles(activeArticles, false);
-            onUpdate(activeArticles);
-          } else {
-            onUpdate(DEFAULT_ARTICLES);
-          }
-        },
-        (err) => {
-          console.warn("Firestore articles snapshot error, using default:", err);
-          onUpdate(getArticlesSync());
-        }
-      );
-    } catch (err) {
-      console.error("Failed to subscribe to articles in Firestore:", err);
-    }
-  }
+  window.addEventListener(EVENT_NAME, handleLocalChange);
 
   return () => {
-    if (typeof window !== "undefined") {
-      window.removeEventListener(EVENT_NAME, handleLocalChange);
-      window.removeEventListener("storage", handleLocalChange);
-    }
-    if (firestoreUnsub) {
-      firestoreUnsub();
-    }
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleLocalChange);
   };
 }
 
@@ -398,36 +296,21 @@ export async function saveArticles(
     updatedBy: userEmail || "admin",
   }));
 
-  // 1. Immediately update memory cache and localStorage with broadcast event
-  setCache(CACHE_KEY, normalizedArticles, 120000);
-  setLocalArticles(normalizedArticles, true);
-
-  if (!isFirebaseConfigured() || !db) {
-    return {
-      success: true,
-    };
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, ARTICLES_DOC);
-    await setDoc(
-      docRef,
-      {
-        articles: normalizedArticles,
-        updatedAt: timestamp,
-        updatedBy: userEmail || "admin",
-        status: "published",
-        isDeleted: false,
-      },
-      { merge: true }
-    );
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Failed to save articles to Firestore:", err);
+  const res = await apiPutResource<Article[]>("articles", normalizedArticles);
+  if (!res.success) {
     return {
       success: false,
-      error: err?.message || "Failed to save articles to Firebase.",
+      error: res.error || "Failed to save articles.",
     };
   }
+
+  const saved = Array.isArray(res.data) ? res.data : normalizedArticles;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
+  }
+
+  return { success: true };
 }

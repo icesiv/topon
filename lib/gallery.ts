@@ -1,6 +1,11 @@
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export interface GalleryItem {
   id: string;
@@ -21,26 +26,6 @@ export interface GalleryItem {
 }
 
 export const PRESET_GALLERY_CATEGORIES: string[] = [];
-
-/**
- * Recursively strips undefined values so Firebase Firestore setDoc/updateDoc
- * will never fail with "Unsupported field value: undefined".
- */
-export function cleanFirestoreData<T>(obj: T): T {
-  if (Array.isArray(obj)) {
-    return obj.map((item) => cleanFirestoreData(item)) as unknown as T;
-  }
-  if (obj !== null && typeof obj === "object" && !(obj instanceof Date)) {
-    const cleaned: Record<string, any> = {};
-    for (const [key, value] of Object.entries(obj as Record<string, any>)) {
-      if (value !== undefined) {
-        cleaned[key] = cleanFirestoreData(value);
-      }
-    }
-    return cleaned as T;
-  }
-  return obj;
-}
 
 export function normalizeGalleryItem(
   item: Partial<GalleryItem> & Record<string, any>,
@@ -234,42 +219,20 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
   },
 ];
 
-const SETTINGS_COLLECTION = "settings";
-const GALLERY_DOC = "gallery";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${GALLERY_DOC}`;
+const CACHE_KEY = "sqlite:gallery";
+const EVENT_NAME = "topon_gallery_changed";
 
 export async function fetchGallery(useCache: boolean = true): Promise<GalleryItem[]> {
   if (useCache) {
     const cached = getCached<GalleryItem[]>(CACHE_KEY);
-    if (cached) return cached;
+    if (cached && cached.length > 0) return cached;
   }
 
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_GALLERY;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, GALLERY_DOC);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && Array.isArray(snap.data()?.items) && snap.data()?.items.length > 0) {
-      const normalized = (snap.data().items as any[]).map((item, idx) =>
-        normalizeGalleryItem(item, idx)
-      );
-      const activeItems = normalized.filter((g) => g.status === "published");
-      setCache(CACHE_KEY, activeItems, 120000);
-      return activeItems;
-    } else {
-      // Document does not exist yet in Firestore: auto-seed DEFAULT_GALLERY
-      try {
-        await saveGallery(DEFAULT_GALLERY, "system_init");
-        setCache(CACHE_KEY, DEFAULT_GALLERY, 120000);
-        return DEFAULT_GALLERY;
-      } catch (seedErr) {
-        console.warn("Could not auto-seed gallery in Firestore:", seedErr);
-      }
-    }
-  } catch (err) {
-    console.error("Error fetching gallery from Firestore, using default:", err);
+  const data = await apiGetResource<GalleryItem[]>("gallery", "publishedOnly=true");
+  if (Array.isArray(data) && data.length > 0) {
+    const normalized = data.map((item, idx) => normalizeGalleryItem(item, idx));
+    setCache(CACHE_KEY, normalized, 120000);
+    return normalized;
   }
 
   return DEFAULT_GALLERY;
@@ -278,42 +241,37 @@ export async function fetchGallery(useCache: boolean = true): Promise<GalleryIte
 export function subscribeGallery(
   onUpdate: (items: GalleryItem[]) => void
 ): Unsubscribe | null {
-  if (!isFirebaseConfigured() || !db) {
+  if (typeof window === "undefined") {
     onUpdate(DEFAULT_GALLERY);
     return null;
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, GALLERY_DOC);
-    return onSnapshot(
-      docRef,
-      (snap) => {
-        if (
-          snap.exists() &&
-          Array.isArray(snap.data()?.items) &&
-          snap.data()?.items.length > 0
-        ) {
-          const items = (snap.data()?.items as any[]).map((item, idx) =>
-            normalizeGalleryItem(item, idx)
-          );
-          setCache(CACHE_KEY, items, 120000);
-          onUpdate(items);
-        } else {
-          // If Firestore document doesn't exist yet, auto-seed and display defaults
-          saveGallery(DEFAULT_GALLERY, "system_init").catch(() => {});
-          onUpdate(DEFAULT_GALLERY);
-        }
-      },
-      (err) => {
-        console.warn("Firestore gallery snapshot error, using default:", err);
-        onUpdate(DEFAULT_GALLERY);
-      }
-    );
-  } catch (err) {
-    console.error("Failed to subscribe to gallery:", err);
-    onUpdate(DEFAULT_GALLERY);
-    return null;
-  }
+  let active = true;
+
+  apiGetResource<GalleryItem[]>("gallery").then((data) => {
+    if (!active) return;
+    if (Array.isArray(data) && data.length > 0) {
+      const normalized = data.map((item, idx) => normalizeGalleryItem(item, idx));
+      setCache(CACHE_KEY, normalized, 120000);
+      onUpdate(normalized);
+    } else {
+      onUpdate(DEFAULT_GALLERY);
+    }
+  });
+
+  const handleChange = (e: Event) => {
+    const evt = e as CustomEvent<GalleryItem[]>;
+    if (Array.isArray(evt.detail)) {
+      onUpdate(evt.detail);
+    }
+  };
+
+  window.addEventListener(EVENT_NAME, handleChange);
+
+  return () => {
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleChange);
+  };
 }
 
 export async function saveGallery(
@@ -328,39 +286,21 @@ export async function saveGallery(
     updatedBy: item.updatedBy || userEmail || "admin",
   }));
 
-  // Sync with local storage and dispatch event for immediate local UI sync
-  if (typeof window !== "undefined") {
-    try {
-      localStorage.setItem("topon_gallery", JSON.stringify(normalized));
-      window.dispatchEvent(new CustomEvent("topon_gallery_changed", { detail: normalized }));
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  if (!isFirebaseConfigured() || !db) {
-    // If Firebase is not configured, local state is still saved
-    return { success: true };
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, GALLERY_DOC);
-    const payload = cleanFirestoreData({
-      items: normalized,
-      updatedAt: timestamp,
-      updatedBy: userEmail || "admin",
-      status: "published",
-      isDeleted: false,
-    });
-
-    await setDoc(docRef, payload, { merge: true });
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Failed to save gallery to Firestore:", err);
+  const res = await apiPutResource<GalleryItem[]>("gallery", normalized);
+  if (!res.success) {
     return {
       success: false,
-      error: err?.message || "Failed to save gallery",
+      error: res.error || "Failed to save gallery",
     };
   }
+
+  const saved = Array.isArray(res.data) ? res.data : normalized;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
+  }
+
+  return { success: true };
 }

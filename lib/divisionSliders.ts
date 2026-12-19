@@ -1,6 +1,11 @@
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export interface DivisionSlideData {
   id: string | number;
@@ -195,45 +200,12 @@ export const DEFAULT_DIVISION_SLIDES: Record<DivisionKey, DivisionSlideData[]> =
   ],
 };
 
-const SETTINGS_COLLECTION = "settings";
-const SLIDERS_DOC_ID = "divisionSliders";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${SLIDERS_DOC_ID}`;
-const LOCAL_STORAGE_KEY = "topon_division_sliders";
+const CACHE_KEY = "sqlite:divisionSliders";
 const UPDATE_EVENT_NAME = "topon_division_sliders_changed";
-
-function getLocalSlides(): Record<DivisionKey, DivisionSlideData[]> | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (typeof parsed === "object" && parsed !== null) {
-        return parsed as Record<DivisionKey, DivisionSlideData[]>;
-      }
-    }
-  } catch (e) {
-    // Ignore localStorage parse errors
-  }
-  return null;
-}
-
-function setLocalSlides(data: Record<DivisionKey, DivisionSlideData[]>) {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
-    window.dispatchEvent(new CustomEvent(UPDATE_EVENT_NAME, { detail: data }));
-  } catch (e) {
-    // Ignore localStorage write errors
-  }
-}
 
 export function getDivisionSlidesSync(key: DivisionKey): DivisionSlideData[] {
   const cached = getCached<Record<DivisionKey, DivisionSlideData[]>>(CACHE_KEY);
-  if (cached && cached[key]) return cached[key];
-
-  const local = getLocalSlides();
-  if (local && local[key]) return local[key];
-
+  if (cached && cached[key] && cached[key].length > 0) return cached[key];
   return DEFAULT_DIVISION_SLIDES[key];
 }
 
@@ -245,31 +217,14 @@ export async function fetchAllDivisionSlides(
     if (cached) return cached;
   }
 
-  const local = getLocalSlides();
-  if (local) {
-    setCache(CACHE_KEY, local, 120000);
-    return local;
-  }
-
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_DIVISION_SLIDES;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, SLIDERS_DOC_ID);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && snap.data()?.slides) {
-      const data = snap.data()?.slides as Record<DivisionKey, DivisionSlideData[]>;
-      const merged: Record<DivisionKey, DivisionSlideData[]> = {
-        ...DEFAULT_DIVISION_SLIDES,
-        ...data,
-      };
-      setCache(CACHE_KEY, merged, 120000);
-      setLocalSlides(merged);
-      return merged;
-    }
-  } catch (err) {
-    console.warn("Failed to fetch division sliders from Firestore, using defaults:", err);
+  const data = await apiGetResource<Record<string, DivisionSlideData[]>>("divisionSliders");
+  if (data && typeof data === "object" && Object.keys(data).length > 0) {
+    const merged: Record<DivisionKey, DivisionSlideData[]> = {
+      ...DEFAULT_DIVISION_SLIDES,
+      ...data,
+    };
+    setCache(CACHE_KEY, merged, 120000);
+    return merged;
   }
 
   return DEFAULT_DIVISION_SLIDES;
@@ -278,93 +233,59 @@ export async function fetchAllDivisionSlides(
 export function subscribeDivisionSlides(
   divisionKey: DivisionKey,
   onUpdate: (slides: DivisionSlideData[]) => void
-): () => void {
-  // Always emit the latest local or default immediately
-  const initial = getDivisionSlidesSync(divisionKey);
-  onUpdate(initial);
+): Unsubscribe {
+  onUpdate(getDivisionSlidesSync(divisionKey));
 
-  // Handle local events (custom event and storage event across tabs)
-  const handleLocalChange = () => {
-    const updated = getDivisionSlidesSync(divisionKey);
-    onUpdate(updated);
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  let active = true;
+
+  fetchAllDivisionSlides(false).then((all) => {
+    if (active && all[divisionKey]) {
+      onUpdate(all[divisionKey]);
+    }
+  });
+
+  const handleLocalChange = (e: Event) => {
+    const evt = e as CustomEvent<Record<DivisionKey, DivisionSlideData[]>>;
+    if (evt.detail && evt.detail[divisionKey]) {
+      onUpdate(evt.detail[divisionKey]);
+    } else {
+      fetchAllDivisionSlides(false).then((all) => {
+        if (active && all[divisionKey]) onUpdate(all[divisionKey]);
+      });
+    }
   };
 
-  if (typeof window !== "undefined") {
-    window.addEventListener(UPDATE_EVENT_NAME, handleLocalChange);
-    window.addEventListener("storage", handleLocalChange);
-  }
-
-  let firestoreUnsub: Unsubscribe | null = null;
-
-  if (isFirebaseConfigured() && db) {
-    try {
-      const docRef = doc(db, SETTINGS_COLLECTION, SLIDERS_DOC_ID);
-      firestoreUnsub = onSnapshot(
-        docRef,
-        (snap) => {
-          if (snap.exists() && snap.data()?.slides) {
-            const data = snap.data()?.slides as Record<DivisionKey, DivisionSlideData[]>;
-            const merged: Record<DivisionKey, DivisionSlideData[]> = {
-              ...DEFAULT_DIVISION_SLIDES,
-              ...data,
-            };
-            setCache(CACHE_KEY, merged, 120000);
-            setLocalSlides(merged);
-            if (merged[divisionKey]) {
-              onUpdate(merged[divisionKey]);
-            }
-          }
-        },
-        (err) => {
-          console.warn("Firestore division sliders snapshot error:", err);
-        }
-      );
-    } catch (err) {
-      console.warn("Error subscribing to division sliders in Firestore:", err);
-    }
-  }
+  window.addEventListener(UPDATE_EVENT_NAME, handleLocalChange);
 
   return () => {
-    if (typeof window !== "undefined") {
-      window.removeEventListener(UPDATE_EVENT_NAME, handleLocalChange);
-      window.removeEventListener("storage", handleLocalChange);
-    }
-    if (firestoreUnsub) {
-      firestoreUnsub();
-    }
+    active = false;
+    window.removeEventListener(UPDATE_EVENT_NAME, handleLocalChange);
   };
 }
 
 export async function saveAllDivisionSlides(
   allSlides: Record<DivisionKey, DivisionSlideData[]>,
-  userEmail?: string
+  _userEmail?: string
 ): Promise<{ success: boolean; error?: string }> {
-  // Update in-memory cache and localStorage first so UI is immediately updated
-  setCache(CACHE_KEY, allSlides, 120000);
-  setLocalSlides(allSlides);
-
-  if (!isFirebaseConfigured() || !db) {
-    return {
-      success: true,
-    };
+  const res = await apiPutResource<Record<DivisionKey, DivisionSlideData[]>>(
+    "divisionSliders",
+    allSlides
+  );
+  if (!res.success) {
+    return { success: false, error: res.error || "Failed to save division sliders." };
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, SLIDERS_DOC_ID);
-    await setDoc(
-      docRef,
-      {
-        slides: allSlides,
-        updatedAt: new Date().toISOString(),
-        updatedBy: userEmail || "admin",
-      },
-      { merge: true }
-    );
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.warn("Firestore save division sliders error:", err);
-    // Since localStorage already updated, we can return success with a warning or graceful fallback
-    return { success: true };
+  const saved = (res.data || allSlides) as Record<DivisionKey, DivisionSlideData[]>;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(UPDATE_EVENT_NAME, { detail: saved }));
   }
+
+  return { success: true };
 }

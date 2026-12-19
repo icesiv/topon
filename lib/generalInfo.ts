@@ -1,8 +1,14 @@
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { BaseFirestoreDoc, setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
-export interface GeneralInfoData extends Partial<BaseFirestoreDoc> {
+export interface GeneralInfoData {
+  id?: string;
   companyName: string;
   tagline: string;
   description?: string;
@@ -15,6 +21,10 @@ export interface GeneralInfoData extends Partial<BaseFirestoreDoc> {
   facebookUrl: string;
   linkedinUrl: string;
   whatsappNumber: string;
+  status?: "draft" | "published" | "archived";
+  isDeleted?: boolean;
+  updatedAt?: string;
+  updatedBy?: string;
 }
 
 export const DEFAULT_GENERAL_INFO: GeneralInfoData = {
@@ -37,47 +47,12 @@ export const DEFAULT_GENERAL_INFO: GeneralInfoData = {
   isDeleted: false,
 };
 
-const SETTINGS_COLLECTION = "settings";
-const GENERAL_INFO_DOC = "generalInfo";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${GENERAL_INFO_DOC}`;
-const LOCAL_STORAGE_KEY = "topon_general_info";
+const CACHE_KEY = "sqlite:generalInfo";
 const EVENT_NAME = "topon_general_info_changed";
-
-function getLocalGeneralInfo(): GeneralInfoData | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") {
-        return { ...DEFAULT_GENERAL_INFO, ...parsed };
-      }
-    }
-  } catch {
-    // Ignore localStorage read errors
-  }
-  return null;
-}
-
-function setLocalGeneralInfo(data: GeneralInfoData, broadcast: boolean = false): void {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
-    if (broadcast) {
-      window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: data }));
-    }
-  } catch {
-    // Ignore localStorage write errors
-  }
-}
 
 export function getGeneralInfoSync(): GeneralInfoData {
   const cached = getCached<GeneralInfoData>(CACHE_KEY);
   if (cached) return cached;
-
-  const local = getLocalGeneralInfo();
-  if (local) return local;
-
   return DEFAULT_GENERAL_INFO;
 }
 
@@ -87,27 +62,11 @@ export async function fetchGeneralInfo(useCache: boolean = true): Promise<Genera
     if (cached) return cached;
   }
 
-  const local = getLocalGeneralInfo();
-  if (local) {
-    setCache(CACHE_KEY, local, 120000);
-    return local;
-  }
-
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_GENERAL_INFO;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, GENERAL_INFO_DOC);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && snap.data()) {
-      const data = { ...DEFAULT_GENERAL_INFO, ...(snap.data() as Partial<GeneralInfoData>) };
-      setCache(CACHE_KEY, data, 120000); // 2 minute cache
-      setLocalGeneralInfo(data);
-      return data;
-    }
-  } catch (err) {
-    console.error("Error fetching general info:", err);
+  const data = await apiGetResource<GeneralInfoData>("generalInfo");
+  if (data && typeof data === "object") {
+    const merged = { ...DEFAULT_GENERAL_INFO, ...data };
+    setCache(CACHE_KEY, merged, 120000);
+    return merged;
   }
 
   return DEFAULT_GENERAL_INFO;
@@ -116,100 +75,58 @@ export async function fetchGeneralInfo(useCache: boolean = true): Promise<Genera
 export function subscribeGeneralInfo(
   onUpdate: (info: GeneralInfoData) => void
 ): Unsubscribe {
-  // 1. Emit current local or default immediately for instant hydration
-  const initial = getGeneralInfoSync();
-  onUpdate(initial);
+  onUpdate(getGeneralInfoSync());
 
-  // 2. Cross-component & cross-tab synchronization
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+
+  let active = true;
+
+  fetchGeneralInfo(false).then((info) => {
+    if (active) onUpdate(info);
+  });
+
   const handleLocalChange = (e: Event) => {
     const customEvt = e as CustomEvent<GeneralInfoData>;
     if (customEvt.detail) {
       setCache(CACHE_KEY, customEvt.detail, 120000);
       onUpdate(customEvt.detail);
     } else {
-      const updated = getGeneralInfoSync();
-      onUpdate(updated);
+      fetchGeneralInfo(false).then((info) => {
+        if (active) onUpdate(info);
+      });
     }
   };
 
-  if (typeof window !== "undefined") {
-    window.addEventListener(EVENT_NAME, handleLocalChange);
-    window.addEventListener("storage", handleLocalChange);
-  }
-
-  let firestoreUnsub: Unsubscribe | null = null;
-
-  if (isFirebaseConfigured() && db) {
-    try {
-      const docRef = doc(db, SETTINGS_COLLECTION, GENERAL_INFO_DOC);
-      firestoreUnsub = onSnapshot(
-        docRef,
-        (snap) => {
-          if (snap.exists() && snap.data()) {
-            const data = { ...DEFAULT_GENERAL_INFO, ...(snap.data() as Partial<GeneralInfoData>) };
-            setCache(CACHE_KEY, data, 120000);
-            setLocalGeneralInfo(data);
-            onUpdate(data);
-          } else {
-            onUpdate(DEFAULT_GENERAL_INFO);
-          }
-        },
-        (err) => {
-          console.warn("Firestore general info snapshot error:", err);
-        }
-      );
-    } catch (err) {
-      console.error("Failed to subscribe to general info:", err);
-    }
-  }
+  window.addEventListener(EVENT_NAME, handleLocalChange);
 
   return () => {
-    if (typeof window !== "undefined") {
-      window.removeEventListener(EVENT_NAME, handleLocalChange);
-      window.removeEventListener("storage", handleLocalChange);
-    }
-    if (firestoreUnsub) {
-      firestoreUnsub();
-    }
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleLocalChange);
   };
 }
 
 export async function saveGeneralInfo(
   info: Partial<GeneralInfoData>,
-  userEmail?: string
+  _userEmail?: string
 ): Promise<{ success: boolean; error?: string }> {
-  const merged: GeneralInfoData = {
-    ...getGeneralInfoSync(),
-    ...info,
-    updatedAt: new Date().toISOString(),
-    updatedBy: userEmail || "admin",
+  const res = await apiPutResource<Partial<GeneralInfoData>>("generalInfo", info);
+  if (!res.success) {
+    return { success: false, error: res.error || "Failed to save general info." };
+  }
+
+  const saved: GeneralInfoData = {
+    ...DEFAULT_GENERAL_INFO,
+    ...((res.data as Partial<GeneralInfoData>) || info),
   };
 
-  // Immediate optimistic update to memory & localStorage for zero UI delay
-  setCache(CACHE_KEY, merged, 120000);
-  setLocalGeneralInfo(merged, true);
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
 
-  if (!isFirebaseConfigured() || !db) {
-    return {
-      success: true,
-    };
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, GENERAL_INFO_DOC);
-    const now = new Date().toISOString();
-    const payload = {
-      ...merged,
-      updatedAt: now,
-      updatedBy: userEmail || "admin",
-      status: merged.status || "published",
-      isDeleted: false,
-    };
-    await setDoc(docRef, payload, { merge: true });
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Error saving general info to Firestore:", err);
-    return { success: false, error: err?.message || "Failed to save general info." };
-  }
+  return { success: true };
 }

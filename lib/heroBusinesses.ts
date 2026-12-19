@@ -13,9 +13,14 @@ import {
   Store,
   LucideIcon,
 } from "lucide-react";
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export const ICON_MAP: Record<string, LucideIcon> = {
   Building2,
@@ -175,44 +180,20 @@ export function resolveBusinessPanels(dataList: BusinessPanelData[]): BusinessPa
   return dataList.map(resolveBusinessPanel);
 }
 
-function normalizePanels(panels: BusinessPanelData[]): BusinessPanelData[] {
-  const hasSolution = panels.some(
-    (p) => p.id === "toponsolution" || p.name?.toLowerCase().includes("solution")
-  );
-  if (!hasSolution) {
-    const solutionPanel = DEFAULT_BUSINESS_PANELS.find((p) => p.id === "toponsolution");
-    if (solutionPanel) {
-      return [...panels, solutionPanel];
-    }
-  }
-  return panels;
-}
-
-const SETTINGS_COLLECTION = "settings";
-const HERO_DOC_ID = "heroBusinesses";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${HERO_DOC_ID}`;
+const CACHE_KEY = "sqlite:heroBusinesses";
+const EVENT_NAME = "topon_hero_businesses_changed";
 
 export async function fetchHeroBusinesses(useCache: boolean = true): Promise<BusinessPanelData[]> {
   if (useCache) {
     const cached = getCached<BusinessPanelData[]>(CACHE_KEY);
-    if (cached) return cached;
+    if (cached && cached.length > 0) return cached;
   }
 
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_BUSINESS_PANELS;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, HERO_DOC_ID);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && Array.isArray(snap.data()?.panels) && snap.data()?.panels.length > 0) {
-      const activePanels = (snap.data().panels as BusinessPanelData[]).filter((p) => !p.isDeleted);
-      const normalized = normalizePanels(activePanels);
-      setCache(CACHE_KEY, normalized, 120000);
-      return normalized;
-    }
-  } catch (err) {
-    console.error("Error fetching hero businesses from Firestore:", err);
+  const data = await apiGetResource<BusinessPanelData[]>("heroBusinesses");
+  if (Array.isArray(data) && data.length > 0) {
+    const active = data.filter((p) => !p.isDeleted);
+    setCache(CACHE_KEY, active, 120000);
+    return active;
   }
 
   return DEFAULT_BUSINESS_PANELS;
@@ -221,69 +202,52 @@ export async function fetchHeroBusinesses(useCache: boolean = true): Promise<Bus
 export function subscribeHeroBusinesses(
   onUpdate: (panels: BusinessPanelData[]) => void
 ): Unsubscribe | null {
-  if (!isFirebaseConfigured() || !db) {
+  if (typeof window === "undefined") {
     onUpdate(DEFAULT_BUSINESS_PANELS);
     return null;
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, HERO_DOC_ID);
-    return onSnapshot(
-      docRef,
-      (snap) => {
-        if (snap.exists() && Array.isArray(snap.data()?.panels) && snap.data()?.panels.length > 0) {
-          const activePanels = (snap.data().panels as BusinessPanelData[]).filter((p) => !p.isDeleted);
-          const normalized = normalizePanels(activePanels);
-          setCache(CACHE_KEY, normalized, 120000);
-          onUpdate(normalized);
-        } else {
-          onUpdate(DEFAULT_BUSINESS_PANELS);
-        }
-      },
-      (err) => {
-        console.warn("Firestore snapshot error, using default panels:", err);
-        onUpdate(DEFAULT_BUSINESS_PANELS);
-      }
-    );
-  } catch (err) {
-    console.error("Failed to subscribe to hero businesses:", err);
-    onUpdate(DEFAULT_BUSINESS_PANELS);
-    return null;
-  }
+  let active = true;
+
+  fetchHeroBusinesses(false).then((panels) => {
+    if (active) onUpdate(panels);
+  });
+
+  const handleChange = (e: Event) => {
+    const evt = e as CustomEvent<BusinessPanelData[]>;
+    if (Array.isArray(evt.detail)) {
+      onUpdate(evt.detail.filter((p) => !p.isDeleted));
+    } else {
+      fetchHeroBusinesses(false).then((panels) => {
+        if (active) onUpdate(panels);
+      });
+    }
+  };
+
+  window.addEventListener(EVENT_NAME, handleChange);
+
+  return () => {
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleChange);
+  };
 }
 
 export async function saveHeroBusinesses(
   panels: BusinessPanelData[],
-  userEmail?: string
+  _userEmail?: string
 ): Promise<{ success: boolean; error?: string }> {
-  if (!isFirebaseConfigured() || !db) {
-    return {
-      success: false,
-      error:
-        "Firebase is not configured. Please add your Firebase environment variables to .env.local.",
-    };
+  const res = await apiPutResource<BusinessPanelData[]>("heroBusinesses", panels);
+  if (!res.success) {
+    return { success: false, error: res.error || "Failed to save hero business panels." };
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, HERO_DOC_ID);
-    await setDoc(
-      docRef,
-      {
-        panels,
-        updatedAt: new Date().toISOString(),
-        updatedBy: userEmail || "admin",
-        status: "published",
-        isDeleted: false,
-      },
-      { merge: true }
-    );
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Error saving hero businesses:", err);
-    return {
-      success: false,
-      error: err?.message || "Failed to save data to Firestore.",
-    };
+  const saved = Array.isArray(res.data) ? res.data : panels;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
   }
+
+  return { success: true };
 }

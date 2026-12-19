@@ -107,6 +107,7 @@ export default function TopExpressHeroSlider() {
               return (
                 <div
                   key={slide.id || idx}
+                  aria-hidden={!isActive}
                   className={`space-y-2 sm:space-y-3 transition-all duration-700 ease-in-out ${
                     isActive
                       ? "relative opacity-100 translate-y-0"
@@ -116,9 +117,9 @@ export default function TopExpressHeroSlider() {
                   <div className="inline-flex items-center space-x-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/70 border border-brand-gold/50 backdrop-blur-md text-brand-gold text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-wider">
                     <span>{slide.category || "Entity Category"}</span>
                   </div>
-                  <h1 className="text-white font-serif font-bold text-2xl sm:text-4xl lg:text-5xl leading-snug sm:leading-tight drop-shadow-md">
+                  <h2 className="text-white font-serif font-bold text-2xl sm:text-4xl lg:text-5xl leading-snug sm:leading-tight drop-shadow-md">
                     {slide.headline}
-                  </h1>
+                  </h2>
                 </div>
               );
             })}

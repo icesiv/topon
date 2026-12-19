@@ -134,7 +134,7 @@ export default function AdminPartnersEditor() {
       if (res.success) {
         setSaveStatus({
           type: "success",
-          message: "Business Partners successfully saved to Firebase Firestore!",
+          message: "Business Partners successfully saved to SQLite database!",
         });
       } else {
         setSaveStatus({

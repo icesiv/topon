@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import PublicGallery from "@/components/PublicGallery";
-import { DEFAULT_GALLERY, fetchGallery } from "@/lib/gallery";
+import { DEFAULT_GALLERY } from "@/lib/gallery";
+import { getGalleryFromDb } from "@/lib/server/repositories";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Corporate & Port Operations Photo Gallery | Top On Group",
@@ -18,6 +21,6 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
-  const items = await fetchGallery();
+  const items = getGalleryFromDb(true);
   return <PublicGallery initialItems={items.length > 0 ? items : DEFAULT_GALLERY} />;
 }

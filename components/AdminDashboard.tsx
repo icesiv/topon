@@ -15,6 +15,7 @@ import {
   AdminPartnersEditor,
   AdminGeneralEditor,
   AdminUsersEditor,
+  AdminLogsEditor,
   AdminSystemEditor,
   AdminPasswordModal,
   AdminProfileModal,
@@ -70,6 +71,7 @@ export default function AdminDashboard() {
         "gallery",
         "general",
         "users",
+        "logs",
         "system",
       ];
       if (tabParam && validTabs.includes(tabParam)) {
@@ -80,7 +82,7 @@ export default function AdminDashboard() {
 
   // Permission guard: Redirect Editors if on restricted Super Admin tabs
   useEffect(() => {
-    if (!isSuperAdmin && (activeTab === "users" || activeTab === "system")) {
+    if (!isSuperAdmin && (activeTab === "users" || activeTab === "logs" || activeTab === "system")) {
       setActiveTab("panels");
     }
   }, [isSuperAdmin, activeTab]);
@@ -158,6 +160,7 @@ export default function AdminDashboard() {
           {activeTab === "gallery" && <AdminGalleryEditor />}
           {activeTab === "general" && <AdminGeneralEditor />}
           {activeTab === "users" && <AdminUsersEditor isSuperAdmin={isSuperAdmin} />}
+          {activeTab === "logs" && <AdminLogsEditor isSuperAdmin={isSuperAdmin} />}
           {activeTab === "system" && <AdminSystemEditor isSuperAdmin={isSuperAdmin} />}
         </main>
 

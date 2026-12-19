@@ -46,7 +46,7 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
     message: string;
   }>({ type: null, message: "" });
 
-  // Subscribe to live Firestore changes
+  // Subscribe to live database changes
   useEffect(() => {
     let isMounted = true;
     setIsLoading(true);
@@ -83,12 +83,12 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
       setUsers(liveData);
       setSaveStatus({
         type: "success",
-        message: `Successfully synchronized ${liveData.length} administrator records from Firebase.`,
+        message: `Successfully synchronized ${liveData.length} administrator records from SQLite.`,
       });
     } catch (err: any) {
       setSaveStatus({
         type: "error",
-        message: err?.message || "Failed to sync with Firebase.",
+        message: err?.message || "Failed to sync with SQLite.",
       });
     } finally {
       setIsSyncing(false);
@@ -136,12 +136,12 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
       setNewUser({ name: "", email: "", role: "Editor", status: "Active", password: "" });
       setSaveStatus({
         type: "success",
-        message: `Admin user "${created.name}" created and synced to Firebase! This user can now log in.`,
+        message: `Admin user "${created.name}" created and saved to SQLite! This user can now log in.`,
       });
     } else {
       setSaveStatus({
         type: "error",
-        message: res.error || "Failed to save user to Firebase Firestore.",
+        message: res.error || "Failed to save user to SQLite database.",
       });
       // Refresh from live DB to revert
       const refreshed = await fetchAdminUsers(false);
@@ -198,12 +198,12 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
       setEditingUser(null);
       setSaveStatus({
         type: "success",
-        message: `Admin user "${cleanedUser.name}" updated successfully in Firebase!`,
+        message: `Admin user "${cleanedUser.name}" updated successfully in SQLite!`,
       });
     } else {
       setSaveStatus({
         type: "error",
-        message: res.error || "Failed to update user in Firebase.",
+        message: res.error || "Failed to update user in SQLite.",
       });
       const refreshed = await fetchAdminUsers(false);
       setUsers(refreshed);
@@ -248,12 +248,12 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
       setUsers(updated);
       setSaveStatus({
         type: "success",
-        message: `Admin user "${targetUser?.name || "Member"}" removed from Firebase. Access has been revoked.`,
+        message: `Admin user "${targetUser?.name || "Member"}" removed. Access has been revoked.`,
       });
     } else {
       setSaveStatus({
         type: "error",
-        message: res.error || "Failed to delete user from Firebase.",
+        message: res.error || "Failed to delete user from SQLite.",
       });
       const refreshed = await fetchAdminUsers(false);
       setUsers(refreshed);
@@ -308,10 +308,10 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
               onClick={handleManualSync}
               disabled={isSyncing || isLoading}
               className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-medium text-xs flex items-center space-x-1.5 transition-colors disabled:opacity-50"
-              title="Force re-sync directly from live Firebase"
+              title="Force re-sync directly from SQLite database"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-brand-gold" : ""}`} />
-              <span>{isSyncing ? "Syncing..." : "Sync with Firebase"}</span>
+              <span>{isSyncing ? "Syncing..." : "Refresh Users"}</span>
             </button>
 
             <button
@@ -328,14 +328,14 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
         {isLoading ? (
           <div className="py-16 text-center space-y-3">
             <div className="w-8 h-8 border-2 border-brand-gold border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-slate-400">Loading authorized administrators from Firebase...</p>
+            <p className="text-xs text-slate-400">Loading authorized administrators from SQLite...</p>
           </div>
         ) : users.length === 0 ? (
           <div className="py-12 text-center space-y-3 bg-[#040C18] rounded-2xl border border-white/5">
             <Shield className="w-8 h-8 text-slate-500 mx-auto" />
             <p className="text-sm font-semibold text-white">No Administrator Accounts Found</p>
             <p className="text-xs text-slate-400">
-              Click &quot;Sync with Firebase&quot; or &quot;Add Member&quot; to initialize admin accounts.
+              Click &quot;Refresh Users&quot; or &quot;Add Member&quot; to initialize admin accounts.
             </p>
           </div>
         ) : (
@@ -532,7 +532,7 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
                   disabled={isSaving}
                   className="px-5 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldLight text-brand-navy font-bold text-xs shadow-gold disabled:opacity-50"
                 >
-                  {isSaving ? "Saving to Firebase..." : "Create & Authorize User"}
+                  {isSaving ? "Saving..." : "Create & Authorize User"}
                 </button>
               </div>
             </form>
@@ -637,7 +637,7 @@ export default function AdminUsersEditor({ isSuperAdmin = true }: AdminUsersEdit
                   disabled={isSaving}
                   className="px-5 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldLight text-brand-navy font-bold text-xs shadow-gold disabled:opacity-50"
                 >
-                  {isSaving ? "Saving..." : "Save & Sync to Firebase"}
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </button>
               </div>
             </form>

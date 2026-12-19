@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
+import { extractRequestMeta, requireAuth } from "@/lib/server/auth";
+import { recordMediaUpload, writeAuditLog } from "@/lib/server/repositories";
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if ("response" in auth) return auth.response;
+  const meta = extractRequestMeta(req);
+
   try {
     const formData = await req.formData();
     const rawSlug = (formData.get("slug") as string | null) || "general";
@@ -78,6 +84,17 @@ export async function POST(req: NextRequest) {
       await writeFile(targetFilePath, buffer);
 
       const publicUrl = `/images/gallary/${sanitizedSlug}/${uniqueFilename}`;
+      const mediaId = `med_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      recordMediaUpload({
+        id: mediaId,
+        fileName: uniqueFilename,
+        filePath: targetFilePath,
+        downloadUrl: publicUrl,
+        folder: `gallery/${sanitizedSlug}`,
+        mimeType: file.type || "image/jpeg",
+        sizeBytes: buffer.length,
+        createdBy: auth.user.email,
+      });
       uploadedUrls.push(publicUrl);
       uploadedDetails.push({
         url: publicUrl,
@@ -95,6 +112,16 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    writeAuditLog({
+      user: auth.user,
+      action: "UPLOAD",
+      entityType: "gallery",
+      entityId: sanitizedSlug,
+      summary: `Uploaded ${uploadedUrls.length} gallery image(s) to album "${sanitizedSlug}".`,
+      details: { slug: sanitizedSlug, urls: uploadedUrls },
+      meta,
+    });
 
     return NextResponse.json({
       success: true,

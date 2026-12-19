@@ -78,7 +78,7 @@ export default function AdminGeneralEditor() {
         isDirtyRef.current = false;
         setSaveStatus({
           type: "success",
-          message: "General Info successfully saved to Firebase Firestore!",
+          message: "General Info successfully saved to SQLite database!",
         });
       } else {
         setSaveStatus({

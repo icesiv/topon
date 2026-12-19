@@ -7,5 +7,6 @@ export type AdminTab =
   | "gallery"
   | "general"
   | "users"
+  | "logs"
   | "security"
   | "system";

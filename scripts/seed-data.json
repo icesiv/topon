@@ -1,0 +1,698 @@
+{
+  "exportedAt": "2026-12-19T12:26:49.370Z",
+  "source": "firebase-firestore-migration",
+  "heroBusinesses": [
+    {
+      "href": "/divisions/express-topexpress",
+      "order": 0,
+      "image": "/images/topexpress_hero.jpg",
+      "status": "published",
+      "tagline": "Licensed C&F Brokerage, Port Clearance & NBR Tariff Advisory",
+      "name_short": "TEL",
+      "id": "topexpress",
+      "fullTagline": "Licensed customs brokerage delivering precision documentation, tariff classification, and zero-demurrage container release across Chittagong Port and Dhaka ICD.",
+      "iconName": "FileCheck2",
+      "number": "01",
+      "name": "Top Express Limited",
+      "logo": "/images/logo/tel.png",
+      "isDeleted": false,
+      "category": "Customs Clearing & Forwarding (C&F)"
+    },
+    {
+      "name": "Daily Shipping & Logistics",
+      "fullTagline": "Comprehensive international cargo shipping linking Bangladesh to worldwide trade lanes via global container lines and priority air freight charters.",
+      "image": "/images/dailyshipping_hero.jpg",
+      "isDeleted": false,
+      "logo": "/images/logo/dsl.png",
+      "name_short": "DSL",
+      "id": "dailyshipping",
+      "order": 1,
+      "status": "published",
+      "href": "/divisions/logistics-dailyshipping",
+      "number": "02",
+      "tagline": "Ocean FCL/LCL, Expedited Air Cargo & Multimodal Logistics",
+      "category": "International Freight Forwarding",
+      "iconName": "Ship"
+    },
+    {
+      "href": "/divisions/trading-topontech",
+      "tagline": "Multi-sector import, export, and trading enterprise connecting global suppliers with diverse markets.",
+      "iconName": "Building2",
+      "category": "Multi-Sector Import, Export & Trading",
+      "status": "published",
+      "fullTagline": "Top On-Tech is a multi-sector import, export, and trading enterprise that connects global suppliers with diverse markets through reliable B2B sourcing and delivery coordination.",
+      "name": "Top On-Tech",
+      "isDeleted": false,
+      "order": 2,
+      "number": "03",
+      "id": "topontech",
+      "name_short": "Tech",
+      "image": "/images/topontech_hero.jpg",
+      "logo": "/images/logo/topon-tech.png"
+    },
+    {
+      "isDeleted": false,
+      "fullTagline": "High-density aerated biofloc pond farming, certified pathogen-free fingerling hatcheries, and refrigerated cold-chain distribution to metropolitan wholesale markets.",
+      "iconName": "Fish",
+      "category": "Commercial Fisheries & Aquaculture",
+      "href": "/divisions/agro-toponagro",
+      "number": "04",
+      "status": "published",
+      "order": 3,
+      "logo": "/images/logo/topon-agro.png",
+      "tagline": "Sustainable Fish Farming, Hatcheries & Nationwide Cold Chain",
+      "id": "toponagro",
+      "image": "/images/toponagro_hero.jpg",
+      "name_short": "Agro",
+      "name": "Top On-Agro Farm"
+    },
+    {
+      "fullTagline": "Strategic advisory empowering foreign investors and domestic enterprises with statutory licensing, legal compliance, and operational advisory.",
+      "logo": "/images/logo/topon-solution.png",
+      "number": "05",
+      "id": "toponsolution",
+      "tagline": "Company Setup, Regulatory Compliance, Tax, VAT & Trade Advisory",
+      "name": "Top On-Solution",
+      "isDeleted": false,
+      "image": "/images/toponsolution_hero.jpg",
+      "category": "Corporate Consultancy & Business Advisory",
+      "order": 4,
+      "iconName": "Briefcase",
+      "name_short": "Solution",
+      "href": "/divisions/consultancy-toponsolution",
+      "status": "published"
+    }
+  ],
+  "divisionSliders": {
+    "dailyshipping": [
+      {
+        "category": "Maritime Container Shipping",
+        "image": "/images/dailyshipping_slide_1.jpg",
+        "id": "dailyshipping_1",
+        "headline": "Direct ocean vessel coordination handling 20,000+ TEUs annually at Chittagong Port."
+      },
+      {
+        "headline": "Off-dock depot management, container de-stuffing, and secured storage yards.",
+        "image": "/images/dailyshipping_slide_2.jpg",
+        "id": "dailyshipping_2",
+        "category": "Container Freight Station (CFS) & Depot"
+      },
+      {
+        "category": "Global Ocean Freight Forwarding",
+        "image": "/images/dailyshipping_hero.jpg",
+        "headline": "Seamless FCL and LCL container cargo links across Asia, Europe, and the Americas.",
+        "id": "dailyshipping_3"
+      },
+      {
+        "image": "/images/customs_cnf.jpg",
+        "category": "Licensed Port C&F & Trade Compliance",
+        "headline": "High-speed customs clearance, port liaison, and tariff advisory.",
+        "id": "dailyshipping_4"
+      }
+    ],
+    "topexpress": [
+      {
+        "image": "/images/topexpress_slide_1.jpg",
+        "headline": "Modern covered van and linehaul fleet operating 24/7 across Bangladesh.",
+        "category": "Express Road Logistics & Linehaul Fleet",
+        "id": "topexpress_1"
+      },
+      {
+        "image": "/images/topexpress_slide_2.jpg",
+        "headline": "Expert customs brokerage with zero demurrage across Chittagong, Mongla & Benapole.",
+        "category": "Customs Clearing & Forwarding (C&F)",
+        "id": "topexpress_2"
+      },
+      {
+        "id": "topexpress_3",
+        "category": "Air Cargo & Rapid Parcel Dispatch",
+        "image": "/images/topexpress_slide_3.jpg",
+        "headline": "Guaranteed time-critical courier and international air express connectivity."
+      },
+      {
+        "id": "topexpress_4",
+        "image": "/images/topexpress_slide_4.jpg",
+        "headline": "Specialized oversized transport, bonded transit, and secure industrial logistics.",
+        "category": "Heavy Project Cargo & Terminal Transit"
+      }
+    ],
+    "toponsolution": [
+      {
+        "headline": "High-level strategic consulting for enterprises entering and expanding in Bangladesh.",
+        "id": "toponsolution_1",
+        "category": "Executive Corporate Advisory",
+        "image": "/images/toponsolution_wide.jpg"
+      },
+      {
+        "category": "RJSC & Statutory Trade Licensing",
+        "image": "/images/toponsolution_hero.jpg",
+        "id": "toponsolution_2",
+        "headline": "End-to-end company registration, trade licensing, and regulatory approvals."
+      },
+      {
+        "headline": "Comprehensive fiscal guidance, NBR audit liaison, and corporate tax returns.",
+        "category": "Statutory Audit & Tax Compliance",
+        "id": "toponsolution_3",
+        "image": "/images/boardroom_team.jpg"
+      },
+      {
+        "category": "Trade Policy & SRO Strategic Guidance",
+        "headline": "Expert interpretation of national budget policies, customs tariffs, and commercial law.",
+        "id": "toponsolution_4",
+        "image": "/images/trading_sourcing.jpg"
+      }
+    ],
+    "toponagro": [
+      {
+        "image": "/images/toponagro_hero.jpg",
+        "category": "Commercial Biofloc Aquaculture",
+        "id": "toponagro_1",
+        "headline": "High-density scientific biofloc fish farming with strict water parameters."
+      },
+      {
+        "category": "Sustainable Rural Fisheries",
+        "image": "/images/agro_farm.jpg",
+        "headline": "Sprawling freshwater aquaculture ponds promoting sustainable fisheries.",
+        "id": "toponagro_2"
+      },
+      {
+        "headline": "Hygienic iced packaging and temperature-controlled distribution.",
+        "category": "Cold Chain & Wholesale Supply",
+        "image": "/images/sustainability_bg.jpg",
+        "id": "toponagro_4"
+      }
+    ],
+    "topontech": [
+      {
+        "image": "/images/topontech_slide_1.jpg",
+        "id": "topontech_1",
+        "category": "Industrial Machinery & Spare Parts",
+        "headline": "Precision CNC tooling, automated plant equipment & verified OEM spares."
+      },
+      {
+        "category": "Chemical & Raw Material Supply",
+        "headline": "High-grade industrial chemicals, polymers & reagents with full COA & MSDS.",
+        "id": "topontech_2",
+        "image": "/images/topontech_slide_2.jpg"
+      },
+      {
+        "category": "Textile Fabrics & Production Inputs",
+        "headline": "Woven & knit fabrics, specialized yarns, and RMG production inputs.",
+        "id": "topontech_3",
+        "image": "/images/topontech_slide_3.jpg"
+      },
+      {
+        "category": "Electronics & Tech Hardware",
+        "image": "/images/topontech_slide_4.jpg",
+        "headline": "Commercial B2B electronics, LED drivers, automation & custom components.",
+        "id": "topontech_4"
+      }
+    ]
+  },
+  "companyProfiles": [
+    {
+      "badge": "Customs C&F",
+      "updatedAt": "2026-10-09T05:33:34.759Z",
+      "name": "Top Express Limited",
+      "filename": "TEL-profile.pdf",
+      "id": "prof_tel",
+      "pdfUrl": "/profiles/TEL-profile.pdf",
+      "updatedBy": "icesiv@gmail.com",
+      "order": 0,
+      "iconName": "Truck",
+      "size": "4.9 MB",
+      "status": "published"
+    },
+    {
+      "id": "prof_dsl",
+      "pdfUrl": "/profiles/DSL-profile.pdf",
+      "filename": "DSL-profile.pdf",
+      "order": 1,
+      "size": "933 KB",
+      "updatedBy": "icesiv@gmail.com",
+      "status": "published",
+      "updatedAt": "2026-10-09T05:33:34.759Z",
+      "iconName": "Ship",
+      "name": "Daily Shipping & Logistics",
+      "badge": "Freight Forwarding"
+    },
+    {
+      "name": "Top On-Tech",
+      "pdfUrl": "/profiles/TopOnTech-profile.pdf",
+      "order": 2,
+      "updatedAt": "2026-10-09T05:33:34.759Z",
+      "filename": "TopOnTech-profile.pdf",
+      "id": "prof_topontech",
+      "badge": "Trading House",
+      "iconName": "Building2",
+      "status": "published",
+      "size": "738 KB",
+      "updatedBy": "icesiv@gmail.com"
+    },
+    {
+      "filename": "TopOnAgro-profile.pdf",
+      "status": "published",
+      "id": "prof_toponagro",
+      "name": "Top On-Agro Farm",
+      "updatedBy": "icesiv@gmail.com",
+      "order": 3,
+      "badge": "Fisheries & Agro",
+      "size": "1.0 MB",
+      "pdfUrl": "/profiles/TopOnAgro-profile.pdf",
+      "updatedAt": "2026-10-09T05:33:34.759Z",
+      "iconName": "Fish"
+    },
+    {
+      "badge": "Business Advisory & Professional Services",
+      "updatedAt": "2026-10-09T05:33:34.759Z",
+      "status": "published",
+      "iconName": "Briefcase",
+      "name": "Top On-Solution",
+      "size": "529 KB",
+      "filename": "TopOnSolution-profile.pdf",
+      "updatedBy": "icesiv@gmail.com",
+      "id": "prof_toponsolution",
+      "pdfUrl": "/profiles/TopOnSolution-profile.pdf",
+      "order": 4
+    }
+  ],
+  "partners": [
+    {
+      "status": "published",
+      "order": 0,
+      "id": "partner_walton",
+      "image": "/images/partners/walton.png",
+      "name": "Walton"
+    },
+    {
+      "name": "Remark",
+      "image": "/images/partners/remark.png",
+      "status": "published",
+      "order": 1,
+      "id": "partner_remark"
+    },
+    {
+      "order": 2,
+      "name": "Bangla Cat",
+      "status": "published",
+      "image": "/images/partners/bangla-cat.jpeg",
+      "id": "partner_bangla_cat"
+    },
+    {
+      "order": 3,
+      "status": "published",
+      "name": "Army Pharma",
+      "id": "partner_army_pharma",
+      "image": "/images/partners/army-pharma.png"
+    },
+    {
+      "name": "Fervent",
+      "image": "/images/partners/fervent.jpg",
+      "order": 4,
+      "id": "partner_fervent",
+      "status": "published"
+    },
+    {
+      "image": "/images/partners/ikbal-textile.png",
+      "name": "Ikbal Textile Mills",
+      "order": 5,
+      "id": "partner_ikbal_textile",
+      "status": "published"
+    },
+    {
+      "order": 6,
+      "id": "partner_fusion_group",
+      "status": "published",
+      "image": "/images/partners/fusion-group.png",
+      "name": "Fusion Group"
+    },
+    {
+      "id": "partner_aa_intl",
+      "order": 7,
+      "name": "AA International",
+      "image": "/images/partners/aa-international.jpg",
+      "status": "published"
+    },
+    {
+      "id": "partner_dril",
+      "name": "Dril",
+      "status": "published",
+      "image": "/images/partners/dril.png",
+      "order": 8
+    },
+    {
+      "image": "/images/partners/majesto.png",
+      "id": "partner_majesto",
+      "name": "Majesto Limited",
+      "status": "published",
+      "order": 9
+    },
+    {
+      "order": 10,
+      "name": "Factomart BD",
+      "status": "published",
+      "id": "partner_factomart",
+      "image": "/images/partners/factomart.png"
+    },
+    {
+      "id": "partner_acorn",
+      "image": "/images/partners/acorn.png",
+      "status": "published",
+      "name": "Acorn Infrastructure Services",
+      "order": 11
+    },
+    {
+      "id": "partner_bd_lamps",
+      "order": 12,
+      "image": "/images/partners/bangladesh-lamps.jpg",
+      "status": "published",
+      "name": "Bangladesh Lamps Ltd."
+    },
+    {
+      "image": "/images/partners/kashmir-fans.png",
+      "id": "partner_kashmir_fans",
+      "name": "Kashmir Fans Bangladesh",
+      "status": "published",
+      "order": 13
+    },
+    {
+      "name": "Whirlpool",
+      "image": "/images/partners/whirlpool.png",
+      "order": 14,
+      "id": "partner_whirlpool",
+      "status": "published"
+    },
+    {
+      "image": "/images/partners/transcom.jpg",
+      "status": "published",
+      "id": "partner_transcom",
+      "name": "Transcom Electronics Ltd.",
+      "order": 15
+    },
+    {
+      "order": 16,
+      "name": "Tst White House",
+      "status": "published",
+      "id": "partner_tst",
+      "image": "/images/partners/tst-white-house.png"
+    },
+    {
+      "order": 17,
+      "status": "published",
+      "name": "Genuine technology & research Limited",
+      "id": "partner_genuine",
+      "image": "/images/partners/genuine-technology.png"
+    },
+    {
+      "image": "/images/partners/madras-security.png",
+      "status": "published",
+      "name": "Madras Security Printers",
+      "order": 18,
+      "id": "partner_madras"
+    },
+    {
+      "image": "/images/partners/spectra-hexa.jpg",
+      "name": "Spectra Hexa",
+      "order": 19,
+      "status": "published",
+      "id": "partner_spectra"
+    },
+    {
+      "image": "/images/partners/ms-electronics.jpg",
+      "name": "MS Electronics",
+      "status": "published",
+      "order": 20,
+      "id": "partner_ms_elec"
+    },
+    {
+      "status": "published",
+      "order": 21,
+      "id": "partner_f_and_b",
+      "image": "/images/partners/f-and-b.png",
+      "name": "F & B"
+    },
+    {
+      "id": "partner_bishwash",
+      "order": 22,
+      "status": "published",
+      "image": "/images/partners/bishwash-holdings.jpg",
+      "name": "Bishwash Holdings"
+    },
+    {
+      "name": "Motion Care Ltd.",
+      "id": "partner_motion_care",
+      "image": "/images/partners/motion-care.png",
+      "order": 23,
+      "status": "published"
+    },
+    {
+      "id": "partner_spark",
+      "name": "Spark",
+      "image": "/images/partners/spark.png",
+      "order": 24,
+      "status": "published"
+    }
+  ],
+  "articles": [
+    {
+      "updatedAt": "2026-10-08T11:43:31.610Z",
+      "tags": [
+        "Freight Forwarding",
+        "Chittagong Port",
+        "Ocean Freight",
+        "Multimodal Logistics",
+        "Supply Chain",
+        "Daily Shipping"
+      ],
+      "title": "The Strategic Guide to Freight Forwarding in Bangladesh: Navigating Chittagong Port, Bay Terminal & Global Multimodal Corridors",
+      "isFeatured": false,
+      "excerpt": "An in-depth operational analysis of Bangladesh's evolving ocean and air freight landscape—examining Chittagong Port turnaround efficiencies, off-dock container logistics, Bay Terminal megaprojects, and multimodal strategies for international shippers.",
+      "updatedBy": "icesiv@gmail.com",
+      "id": "art_freight_forwarding_bangladesh_2026",
+      "author": "Daily Shipping & Logistics Operations Desk",
+      "category": "Freight Forwarding & Maritime",
+      "readTime": "7 min read",
+      "coverImage": "/images/dailyshipping_hero.jpg",
+      "publishedAt": "2026-03-28",
+      "slug": "strategic-guide-freight-forwarding-bangladesh",
+      "content": "## 1. Introduction: The Arteries of Bangladesh's Global Trade\n\nBangladesh sits at a pivotal juncture of South Asian trade routes. With merchandise exports surpassing **$55 billion**—driven predominantly by the Ready-Made Garments (RMG) sector—and industrial imports expanding rapidly in machinery, raw cotton, steel, chemicals, and energy, efficient freight forwarding is not merely a service; it is the economic backbone of the nation.\n\nFor global supply chain executives, managing freight to and from Bangladesh requires navigating specific maritime dynamics, draught constraints, inland transport chokepoints, and high-stakes customs formalities. This strategic guide explores how modern freight forwarders coordinate seamless multi-carrier movements, optimize turnaround times, and mitigate risks across Bangladesh's premier maritime and inland gateways.\n\n---\n\n## 2. Chittagong Port (CPA): Realities, Draught Limits & Tidal Navigation\n\nHandling over **92% of the country's maritime commerce** and 98% of container traffic, **Chittagong Port** (administered by the Chittagong Port Authority - CPA) is the nation's primary maritime gateway. \n\n### Key Maritime Parameters\n* **Karnafuli River Draught:** Vessels are restricted to approximately 9.5 to 10 meters draught depending on daily lunar tide levels.\n* **Length Overall (LOA):** Maximum LOA currently caps around 190 to 200 meters for conventional berths.\n* **Transshipment Feeders:** Due to these river restrictions, deep-draft mega container vessels (15,000+ TEUs) cannot call directly at Chittagong. Freight forwarders must orchestrate feeder lines connecting Chittagong with transshipment hubs in **Singapore, Port Klang, Colombo, and Tanjung Pelepas**.\n\n> **Strategic Takeaway:** Selecting a freight forwarding partner with guaranteed feeder space allocations and dual-hub contracts (Colombo + Singapore/Port Klang) prevents transit bottlenecks during regional monsoon surges and seasonal peak shipping volumes.\n\n---\n\n## 3. The Vital Ecosystem of Off-Dock Inland Container Depots (ICDs)\n\nTo ease severe congestion inside port jetty yards, Bangladesh operates a decentralized off-dock system comprising **19 private Inland Container Depots (ICDs)** located across Chittagong.\n\n* **Export Cargo Consolidation:** Nearly 100% of outbound export container cargo (FCL and LCL) is stuffed and processed at these private off-docks rather than the port's internal aprons.\n* **Designated Import Commodities:** 38+ designated bulk import commodities are mandated for transfer to off-dock yards immediately after discharge from the vessel.\n\nForwarding teams on the ground must closely manage off-dock trailer coordination, empty container repositioning, and Container Freight Station (CFS) de-stuffing to avoid detention charges levied by shipping lines.\n\n---\n\n## 4. Transformative Megaprojects: Bay Terminal & Matarbari Deep Sea Port\n\nThe next decade will fundamentally redefine Bangladesh's maritime profile through two game-changing infrastructure investments:\n\n### A. The Chittagong Bay Terminal\nLocated just 6 km north of Chittagong Port on the Bay of Bengal coastline, the **Bay Terminal** eliminates river draught restrictions:\n* Accommodates vessels with up to **12-meter draught** and **300-meter LOA**.\n* Eliminates reliance on daylight tidal navigation, enabling 24/7 docking cycles.\n* Multiplies annual container handling capacity by over 3 million TEUs.\n\n### B. Matarbari Deep Sea Port\nWith an extraordinary draught capability exceeding **16 to 18 meters**, Matarbari in Cox's Bazar district will welcome direct mainline container mother vessels carrying up to 8,000–10,000 TEUs. This direct connectivity will shave **4 to 7 days off transit times** to Europe and North America by bypassing secondary feeder transshipment hubs.\n\n---\n\n## 5. Multimodal Corridors: River, Rail & Express Linehaul\n\nAchieving end-to-end supply chain reliability in Bangladesh requires combining maritime ocean legs with dedicated domestic transit channels:\n\n1. **Pangaon Inland Container Terminal (PICT):** Located along the Buriganga River in Keraniganj, Dhaka. Enables containerized barge movement directly from Chittagong and Mongla to the industrial heart of the capital, bypassing highway road congestion.\n2. **Kamalapur Railway ICD (Dhaka):** Direct broad-gauge container freight trains connecting Chittagong Port terminal rails with central Dhaka, ideal for heavy industrial raw materials and bulk consignments.\n3. **Dedicated Highway Linehaul:** Express GPS-monitored covered van and trailer fleets operating along the Dhaka-Chittagong 4-lane highway corridor, delivering factory-to-port turnaround in under 8–12 hours under bonded transit protocols.\n\n---\n\n## 6. How Shippers Can Optimize Freight Economics in Bangladesh\n\nTo minimize demurrage and achieve competitive freight rates:\n\n* **Lock Pre-Clearance Documentation:** Ensure all Bills of Lading (B/L), Commercial Invoices, Packing Lists, and Certificates of Origin are audited 48 hours prior to vessel berthing.\n* **Negotiate Free-Time Windows:** Secure 14 to 21 days of container detention free-time directly with ocean liners to protect against seasonal port congestion.\n* **Leverage Sea-Air Transshipment:** When urgent delivery timelines threaten production deadlines, utilize sea-air hybrid forwarding via Dubai or Colombo to cut delivery cycles by 60% compared to ocean freight.\n* **Partner with an Integrated Operator:** Work with an organization offering end-to-end synergy—seamlessly uniting international ocean chartering (**Daily Shipping & Logistics**), licensed customs brokerage (**Top Express Limited**), and secure linehaul transport.",
+      "order": 0,
+      "status": "published"
+    },
+    {
+      "id": "art_customs_clearance_cnf_bangladesh_2026",
+      "updatedBy": "icesiv@gmail.com",
+      "status": "published",
+      "coverImage": "/images/customs_cnf.jpg",
+      "author": "Top Express Limited Customs Operations Team",
+      "category": "Customs & Trade Compliance",
+      "updatedAt": "2026-10-08T11:43:31.610Z",
+      "content": "## 1. The Regulatory Landscape: National Board of Revenue & The Customs Act\n\nNavigating customs in Bangladesh is a rigorous legal and procedural discipline. Regulated by the **National Board of Revenue (NBR)** under the **Customs Act, 2023** (updating the historic 1969 statute), international trade clearance requires certified operational expertise.\n\nIn Bangladesh, importers and exporters are legally required to transact customs entries through government-licensed **Customs Clearing & Forwarding (C&F) Agents**. A competent C&F broker acts as the fiduciary bridge between commercial cargo owners and customs authorities, ensuring statutory declarations, duty calculations, physical inspections, and final out-of-charge releases are conducted with zero demurrage and full legal compliance.\n\n---\n\n## 2. The 7-Step Customs Clearance Lifecycle\n\nEvery import consignment arriving at Bangladesh ports moves through a structured administrative progression:\n\n```\n[1. Manifest Inward] ──► [2. Electronic B/E Filing] ──► [3. Document Assessment]\n                                                                  │\n[7. Port Delivery]   ◄── [6. Out-of-Charge (OOC)]   ◄── [4. Duty & Tax Payment]\n                                                                  ▲\n                                                                  │\n                                                     [5. Physical Examination]\n```\n\n1. **Import General Manifest (IGM) Submission:** The ocean carrier or airline submits the electronic manifest into customs servers prior to arrival.\n2. **Bill of Entry (B/E) Filing:** The licensed C&F broker lodges the detailed declaration in the **ASYCUDA World** automated customs platform.\n3. **Assessment & Tariff Classification:** Customs appraisers verify the 8-digit Harmonized System (HS) Code, valuation database benchmarks, and applicable duty rates (Customs Duty, Regulatory Duty, Supplementary Duty, VAT, AIT, and Advance Tax).\n4. **Assessment Notice & Duty Payment:** Real-time RTGS or e-Payment of assessed duties and taxes through designated commercial bank channels.\n5. **Physical Examination & Lab Testing:** Based on channel risk assessment, customs officers conduct container un-stuffing, physical cargo counting, or laboratory composition tests (for chemicals, industrial polymers, and food ingredients).\n6. **Out-of-Charge (OOC) Clearance:** Final statutory authorization releasing the cargo from customs custody.\n7. **Port Authority Clearance & Delivery:** Payment of port/CFS port dues, container security clearance, and gate-pass issuance for vehicular departure.\n\n---\n\n## 3. ASYCUDA World Channel Routing Demystified\n\nThe automated ASYCUDA World system routes submissions through one of four risk-management lanes:\n\n| Channel | Procedure | Processing Time |\n| :--- | :--- | :--- |\n| **Green Channel** | Automated clearance without physical examination or prior document assessment. Reserved for AEO (Authorized Economic Operators). | **2 to 4 Hours** |\n| **Yellow Channel** | Detailed documentary review of commercial invoice, packing list, L/C, and certificates. Physical inspection waived unless discrepancies emerge. | **12 to 24 Hours** |\n| **Red Channel** | Mandatory 100% or random physical examination by customs inspection teams accompanied by C&F representatives. | **24 to 48 Hours** |\n| **Blue Channel** | Post-clearance audit lane where goods are cleared rapidly but audited after release. | **Immediate Delivery** |\n\n---\n\n## 4. The 5 Strategic Customs Houses in Bangladesh\n\nOperational efficiency depends on knowing the specific nuances of the five premier customs houses:\n\n* **1. Customs House, Chattogram:** Handles the overwhelming volume of containerized ocean cargo, heavy industrial plants, and raw material imports.\n* **2. Customs House, Airport, Dhaka (HSIA Cargo Village):** Specialized in high-value, time-sensitive shipments, pharmaceutical ingredients, electronics, and garment sample deliveries under bonded warehouse controls.\n* **3. Customs House ICD, Kamalapur (Dhaka):** Inland dry port rail terminal tailored for rapid industrial cargo transit directly into central Dhaka.\n* **4. Customs House, Pangaon (Keraniganj, Dhaka):** River container terminal operating specialized barge traffic between coastal seaports and the capital.\n* **5. Customs House Benapole, Jashore:** The nation's largest land border crossing, managing extensive bilateral road transit of industrial raw materials and consumer goods from India.\n\n---\n\n## 5. Critical Pitfalls: How to Avoid Demurrage & Costly Penalties\n\n1. **HS Code Discrepancies:** Declaring an incorrect 8-digit tariff code—even inadvertently—can trigger accusations of false declaration, resulting in 200% penalty duties or confiscation. Always audit HS codes with experienced C&F tariff specialists prior to shipment departure from origin.\n2. **Letter of Credit (L/C) Non-Conformity:** In Bangladesh, strict Foreign Exchange regulations dictate that commercial documents must mirror L/C stipulations verbatim. Any typographic discrepancy can stall banking endorsement and hold up clearance.\n3. **Container Demurrage & Detention:** Port yard storage tariffs and shipping line container detention compound daily after free time expires. Immediate electronic manifest matching and pre-arrival document verification are essential to clear cargo within the free-time window.\n4. **Import Policy Order (IPO) Conditions:** Certain commodities require mandatory testing by BSTI (Bangladesh Standards and Testing Institution), Atomic Energy Commission, or Plant Quarantine. Engaging a knowledgeable C&F agent ensures sampling appointments are pre-scheduled.\n\n---\n\n## 6. The Top Express Advantage\n\nWith licensed customs operations spanning **Chittagong, Dhaka Airport, Kamalapur ICD, Pangaon, and Benapole**, **Top Express Limited** provides:\n\n* Dedicated operational desks physically stationed at every customs gate.\n* Advanced computerized ASYCUDA World pre-entry filing.\n* Transparent fiduciary itemized costings with zero hidden charges.\n* Real-time milestone updates from IGM entry to port gate-out delivery.",
+      "order": 1,
+      "readTime": "6 min read",
+      "tags": [
+        "Customs Clearance",
+        "C&F Operations",
+        "ASYCUDA World",
+        "Bill of Entry",
+        "Top Express",
+        "Trade Compliance"
+      ],
+      "publishedAt": "2026-04-02",
+      "isFeatured": true,
+      "excerpt": "Mastering customs brokerage in Bangladesh: step-by-step Bill of Entry processing, HS code valuation pitfalls, automated ASYCUDA World navigation, and strategic clearance across sea, air, and land customs houses.",
+      "title": "Customs Clearing & Forwarding (C&F) in Bangladesh: ASYCUDA World, Regulatory Compliance & Port Delivery Playbook",
+      "slug": "customs-clearance-cnf-operations-guide-bangladesh"
+    }
+  ],
+  "gallery": [
+    {
+      "updatedBy": "system_init",
+      "order": 0,
+      "slug": "md-mamun-delegations",
+      "status": "published",
+      "description": "Group CEO Md. Abdullah Al Mamun leading high-level bilateral trade and commerce discussions with international enterprise partners.",
+      "id": "gal_1",
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "coverImage": "/images/gallary/md_mamun/mamun1.jpeg",
+      "title": "International Trade Mission & Bilateral Delegation",
+      "images": [
+        "/images/gallary/md_mamun/mamun1.jpeg",
+        "/images/gallary/md_mamun/mamun2.jpeg",
+        "/images/gallary/md_mamun/mamun3.jpeg",
+        "/images/gallary/md_mamun/mamun4.jpeg",
+        "/images/gallary/md_mamun/mamun10.jpeg"
+      ],
+      "isFeatured": true,
+      "imageUrl": "/images/gallary/md_mamun/mamun1.jpeg",
+      "category": "",
+      "date": "2026",
+      "caption": "Group CEO Md. Abdullah Al Mamun leading high-level bilateral trade and commerce discussions with international enterprise partners."
+    },
+    {
+      "isFeatured": true,
+      "order": 1,
+      "description": "Daily Shipping & Logistics port operations team overseeing international container vessel berth turnaround and cargo dispatch.",
+      "updatedBy": "system_init",
+      "status": "published",
+      "id": "gal_2",
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "date": "2026",
+      "title": "Chittagong Port & Maritime Operations Review",
+      "slug": "chittagong-port-operations",
+      "images": [
+        "/images/dailyshipping_hero.jpg",
+        "/images/dailyshipping_slide_1.jpg",
+        "/images/dailyshipping_slide_2.jpg"
+      ],
+      "imageUrl": "/images/dailyshipping_hero.jpg",
+      "category": "",
+      "coverImage": "/images/dailyshipping_hero.jpg",
+      "caption": "Daily Shipping & Logistics port operations team overseeing international container vessel berth turnaround and cargo dispatch."
+    },
+    {
+      "description": "Top On Group leadership convened for the annual strategic expansion review across trade, shipping, and sustainable agro operations.",
+      "date": "2025",
+      "order": 2,
+      "coverImage": "/images/gallary/md_mamun/mamun2.jpeg",
+      "status": "published",
+      "caption": "Top On Group leadership convened for the annual strategic expansion review across trade, shipping, and sustainable agro operations.",
+      "images": [
+        "/images/gallary/md_mamun/mamun2.jpeg",
+        "/images/boardroom_team.jpg"
+      ],
+      "updatedBy": "system_init",
+      "title": "Executive Strategic Council & Board Meeting",
+      "imageUrl": "/images/gallary/md_mamun/mamun2.jpeg",
+      "category": "",
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "id": "gal_3",
+      "slug": "executive-strategic-council",
+      "isFeatured": false
+    },
+    {
+      "caption": "Licensed C&F operational specialists navigating ASYCUDA World electronic Bill of Entry clearance across major customs houses.",
+      "category": "",
+      "slug": "customs-clearing-desk",
+      "coverImage": "/images/customs_cnf.jpg",
+      "imageUrl": "/images/customs_cnf.jpg",
+      "images": [
+        "/images/customs_cnf.jpg",
+        "/images/hero_port.jpg"
+      ],
+      "title": "Customs Clearing & Regulatory Compliance Desk",
+      "id": "gal_4",
+      "description": "Licensed C&F operational specialists navigating ASYCUDA World electronic Bill of Entry clearance across major customs houses.",
+      "updatedBy": "system_init",
+      "status": "published",
+      "order": 3,
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "date": "2026",
+      "isFeatured": false
+    },
+    {
+      "slug": "industry-excellence-accolade",
+      "updatedBy": "system_init",
+      "order": 4,
+      "caption": "Recognition ceremony honoring pioneering supply chain leadership, regulatory compliance, and cross-border commercial excellence.",
+      "imageUrl": "/images/gallary/md_mamun/mamun3.jpeg",
+      "category": "",
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "status": "published",
+      "id": "gal_5",
+      "coverImage": "/images/gallary/md_mamun/mamun3.jpeg",
+      "isFeatured": true,
+      "title": "Industry Excellence & Commerce Accolade",
+      "images": [
+        "/images/gallary/md_mamun/mamun3.jpeg",
+        "/images/gallary/md_mamun/mamun12.jpeg"
+      ],
+      "description": "Recognition ceremony honoring pioneering supply chain leadership, regulatory compliance, and cross-border commercial excellence.",
+      "date": "2025"
+    },
+    {
+      "updatedBy": "system_init",
+      "id": "gal_6",
+      "date": "2026",
+      "description": "Time-critical cargo operations at Hazrat Shahjalal International Airport Cargo Village, Dhaka.",
+      "category": "",
+      "status": "published",
+      "imageUrl": "/images/air_cargo.jpg",
+      "isFeatured": false,
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "order": 5,
+      "coverImage": "/images/air_cargo.jpg",
+      "caption": "Time-critical cargo operations at Hazrat Shahjalal International Airport Cargo Village, Dhaka.",
+      "images": [
+        "/images/air_cargo.jpg",
+        "/images/topexpress_hero.jpg"
+      ],
+      "slug": "air-cargo-express-hub",
+      "title": "Air Cargo & Express Express Clearance Hub"
+    },
+    {
+      "date": "2025",
+      "images": [
+        "/images/gallary/md_mamun/mamun4.jpeg",
+        "/images/trading_sourcing.jpg"
+      ],
+      "isFeatured": false,
+      "imageUrl": "/images/gallary/md_mamun/mamun4.jpeg",
+      "category": "",
+      "id": "gal_7",
+      "caption": "Collaborative engagement with international manufacturing suppliers and industrial capital goods distributors.",
+      "order": 6,
+      "description": "Collaborative engagement with international manufacturing suppliers and industrial capital goods distributors.",
+      "updatedAt": "2026-10-08T18:08:58.058Z",
+      "slug": "overseas-sourcing-summit",
+      "updatedBy": "system_init",
+      "coverImage": "/images/gallary/md_mamun/mamun4.jpeg",
+      "title": "Corporate Partnership & Overseas Sourcing Summit",
+      "status": "published"
+    }
+  ],
+  "generalInfo": {
+    "companyName": "Top On Group",
+    "tagline": "BUILT ON TRUST",
+    "description": "A premier multi-sector conglomerate empowering trade through import/export sourcing, licensed customs clearing, global freight forwarding, commercial fisheries, and corporate consultancy.",
+    "dhakaPhone": "01711-775280",
+    "ctgPhone": "01711-775281",
+    "email": "info@toponbd.com",
+    "headOfficeAddress": "House: Ka/11 (1st Floor), Matbar Bari Moasjid Road, Jagannathpur, Bashundhara, Vatara, Dhaka-1229",
+    "chattogramOfficeAddress": "Suraiya Mansion (6th Floor), 30 Agrabad Commercial Area, Chattogram-4100",
+    "operatingHours": "Saturday - Thursday: 10:00 AM – 06:00 PM",
+    "facebookUrl": "https://www.facebook.com/topongroup",
+    "linkedinUrl": "https://www.linkedin.com/company/top-on-group/",
+    "whatsappNumber": "+8801700000000",
+    "status": "published",
+    "isDeleted": false,
+    "updatedAt": "2026-10-08T10:14:02.441Z",
+    "updatedBy": "icesiv@gmail.com"
+  },
+  "adminUsers": [
+    {
+      "id": "admin_1",
+      "name": "Md. Abdullah Al Mamun",
+      "email": "mamun@toponbd.com",
+      "role": "Super Admin",
+      "status": "Active",
+      "createdAt": "2024-01-01",
+      "lastLogin": "Active Now",
+      "updatedAt": "2026-10-08T09:21:14.471Z",
+      "passwordHash": "scrypt$33dd7d1e8e88816895d1595b3dc94a39$69cffb50b8566c826ceabea5af5d66b519d8259e022436ff835eccbe35db628dc24563d4b25e88574a53c067cf34c3675b8204e80c6d1fe240e45fe9bf698ff0",
+      "isDeleted": false
+    },
+    {
+      "id": "admin_1791451348301",
+      "name": "Morshed Himel",
+      "email": "icesiv@gmail.com",
+      "role": "Super Admin",
+      "status": "Active",
+      "createdAt": "2026-10-08",
+      "lastLogin": "Active Now",
+      "updatedAt": "2026-10-09T05:32:59.529Z",
+      "passwordHash": "scrypt$e1c645b1dbdaffcaee3fe69de35e070d$d0d5ba68f916f756dd7074f6898a46b8a61dfbfe07d7e92b2fb72dd75d65b66ea43a5d0c2bf047cdd65db308f2c995763aba0c52cd936b3513d978ce692073ad",
+      "isDeleted": false
+    }
+  ]
+}

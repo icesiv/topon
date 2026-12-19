@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DEFAULT_ARTICLES, Article } from "@/lib/articles";
 import {
-  DEFAULT_ARTICLES,
-  fetchArticles,
-  fetchArticleBySlug,
-  Article,
-} from "@/lib/articles";
+  getArticlesFromDb,
+  getArticleBySlugFromDb,
+} from "@/lib/server/repositories";
 import {
   Calendar,
   Clock,
@@ -32,7 +31,7 @@ export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const articles = await fetchArticles();
+  const articles = getArticlesFromDb(false);
   const all = articles.length > 0 ? articles : DEFAULT_ARTICLES;
   return all.map((article) => ({
     slug: article.slug,
@@ -41,7 +40,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = await fetchArticleBySlug(slug);
+  const article = getArticleBySlugFromDb(slug);
 
   if (!article) {
     return {
@@ -73,13 +72,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 
 export default async function SingleArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = await fetchArticleBySlug(slug);
+  const article = getArticleBySlugFromDb(slug);
 
   if (!article) {
     notFound();
   }
 
-  const allArticles = await fetchArticles();
+  const allArticles = getArticlesFromDb(false);
   const activeArticles = (allArticles.length > 0 ? allArticles : DEFAULT_ARTICLES).filter(
     (a) => a.status === "published"
   );

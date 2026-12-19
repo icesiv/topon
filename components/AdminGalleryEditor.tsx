@@ -10,7 +10,6 @@ import {
   saveGallery,
   subscribeGallery,
 } from "@/lib/gallery";
-import { isFirebaseConfigured } from "@/lib/firebase";
 import {
   Save,
   RotateCcw,
@@ -54,7 +53,6 @@ export default function AdminGalleryEditor() {
     type: "success" | "error" | null;
     message: string;
   }>({ type: null, message: "" });
-  const [configured, setConfigured] = useState(false);
 
   // Editor form state
   const [formGallery, setFormGallery] = useState<GalleryItem>({
@@ -82,8 +80,6 @@ export default function AdminGalleryEditor() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setConfigured(isFirebaseConfigured());
-
     const unsub = subscribeGallery((data) => {
       setGalleries(data);
     });
@@ -331,6 +327,9 @@ export default function AdminGalleryEditor() {
 
       const res = await fetch("/api/admin/upload-gallery-image", {
         method: "POST",
+        headers: {
+          "x-admin-location": window.location.pathname + window.location.search,
+        },
         body: uploadData,
       });
 

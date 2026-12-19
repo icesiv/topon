@@ -1,6 +1,11 @@
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export interface Partner {
   id?: string;
@@ -39,30 +44,20 @@ export const DEFAULT_PARTNERS: Partner[] = [
   { id: "partner_spark", name: "Spark", image: "/images/partners/spark.png", order: 24, status: "published" },
 ];
 
-const SETTINGS_COLLECTION = "settings";
-const PARTNERS_DOC = "partners";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${PARTNERS_DOC}`;
+const CACHE_KEY = "sqlite:partners";
+const EVENT_NAME = "topon_partners_changed";
 
 export async function fetchPartners(useCache: boolean = true): Promise<Partner[]> {
   if (useCache) {
     const cached = getCached<Partner[]>(CACHE_KEY);
-    if (cached) return cached;
+    if (cached && cached.length > 0) return cached;
   }
 
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_PARTNERS;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PARTNERS_DOC);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && Array.isArray(snap.data()?.partners) && snap.data()?.partners.length > 0) {
-      const activePartners = (snap.data().partners as Partner[]).filter((p) => !p.isDeleted);
-      setCache(CACHE_KEY, activePartners, 120000);
-      return activePartners;
-    }
-  } catch (err) {
-    console.error("Error fetching partners from Firestore:", err);
+  const data = await apiGetResource<Partner[]>("partners");
+  if (Array.isArray(data) && data.length > 0) {
+    const active = data.filter((p) => !p.isDeleted);
+    setCache(CACHE_KEY, active, 120000);
+    return active;
   }
 
   return DEFAULT_PARTNERS;
@@ -71,67 +66,55 @@ export async function fetchPartners(useCache: boolean = true): Promise<Partner[]
 export function subscribePartners(
   onUpdate: (partners: Partner[]) => void
 ): Unsubscribe | null {
-  if (!isFirebaseConfigured() || !db) {
+  if (typeof window === "undefined") {
     onUpdate(DEFAULT_PARTNERS);
     return null;
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PARTNERS_DOC);
-    return onSnapshot(
-      docRef,
-      (snap) => {
-        if (snap.exists() && Array.isArray(snap.data()?.partners) && snap.data()?.partners.length > 0) {
-          const activePartners = (snap.data().partners as Partner[]).filter((p) => !p.isDeleted);
-          setCache(CACHE_KEY, activePartners, 120000);
-          onUpdate(activePartners);
-        } else {
-          onUpdate(DEFAULT_PARTNERS);
-        }
-      },
-      (err) => {
-        console.warn("Firestore partners snapshot error, using default:", err);
-        onUpdate(DEFAULT_PARTNERS);
-      }
-    );
-  } catch (err) {
-    console.error("Failed to subscribe to partners:", err);
-    onUpdate(DEFAULT_PARTNERS);
-    return null;
-  }
+  let active = true;
+
+  fetchPartners(false).then((partners) => {
+    if (active) onUpdate(partners);
+  });
+
+  const handleChange = (e: Event) => {
+    const evt = e as CustomEvent<Partner[]>;
+    if (Array.isArray(evt.detail)) {
+      onUpdate(evt.detail.filter((p) => !p.isDeleted));
+    } else {
+      fetchPartners(false).then((partners) => {
+        if (active) onUpdate(partners);
+      });
+    }
+  };
+
+  window.addEventListener(EVENT_NAME, handleChange);
+
+  return () => {
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleChange);
+  };
 }
 
 export async function savePartners(
   partners: Partner[],
-  userEmail?: string
+  _userEmail?: string
 ): Promise<{ success: boolean; error?: string }> {
-  if (!isFirebaseConfigured() || !db) {
+  const res = await apiPutResource<Partner[]>("partners", partners);
+  if (!res.success) {
     return {
       success: false,
-      error: "Firebase is not configured in .env.local",
+      error: res.error || "Failed to save partners.",
     };
   }
 
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PARTNERS_DOC);
-    await setDoc(
-      docRef,
-      {
-        partners,
-        updatedAt: new Date().toISOString(),
-        updatedBy: userEmail || "admin",
-        status: "published",
-        isDeleted: false,
-      },
-      { merge: true }
-    );
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Error saving partners to Firestore:", err);
-    return {
-      success: false,
-      error: err?.message || "Failed to save partners to Firestore.",
-    };
+  const saved = Array.isArray(res.data) ? res.data : partners;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
   }
+
+  return { success: true };
 }

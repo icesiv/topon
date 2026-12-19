@@ -132,7 +132,7 @@ export default function AdminPanelsEditor() {
       if (res.success) {
         setSaveStatus({
           type: "success",
-          message: "Business Panels successfully saved to Firebase Firestore!",
+          message: "Business Panels successfully saved to SQLite database!",
         });
       } else {
         setSaveStatus({

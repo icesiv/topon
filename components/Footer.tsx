@@ -160,7 +160,7 @@ export default function Footer() {
           {/* Col 2: Group Entities */}
           <div className="lg:col-span-2 space-y-3">
             <h3 className="text-brand-navy font-bold text-xs uppercase tracking-wider">
-              <Link href="/divisions" className="hover:text-brand-goldDark transition-colors">
+              <Link href="/entities" className="hover:text-brand-goldDark transition-colors">
                 Group Entities
               </Link>
             </h3>

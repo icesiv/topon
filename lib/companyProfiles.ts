@@ -14,9 +14,14 @@ import {
   FileCheck2,
   LucideIcon,
 } from "lucide-react";
-import { doc, getDoc, setDoc, onSnapshot, Unsubscribe } from "firebase/firestore";
-import { db, isFirebaseConfigured } from "./firebase";
-import { setCache, getCached, clearCache } from "./firebase-service";
+import {
+  Unsubscribe,
+  apiGetResource,
+  apiPutResource,
+  clearCache,
+  getCached,
+  setCache,
+} from "./api-client";
 
 export interface CompanyProfile {
   id: string;
@@ -109,215 +114,84 @@ export const DEFAULT_COMPANY_PROFILES: CompanyProfile[] = [
   },
 ];
 
-const SETTINGS_COLLECTION = "settings";
-const PROFILES_DOC_ID = "company_profiles";
-const CACHE_KEY = `${SETTINGS_COLLECTION}:${PROFILES_DOC_ID}`;
-const LOCAL_STORAGE_KEY = "topon_company_profiles";
+const CACHE_KEY = "sqlite:companyProfiles";
 const EVENT_NAME = "topon_company_profiles_changed";
 
-/**
- * Fetch company profiles with multi-tier caching (Memory -> LocalStorage -> Firestore)
- */
 export async function fetchCompanyProfiles(useCache: boolean = true): Promise<CompanyProfile[]> {
   if (useCache) {
     const cached = getCached<CompanyProfile[]>(CACHE_KEY);
     if (cached && cached.length > 0) return cached;
   }
 
-  // Check client-side localStorage fallback
-  if (typeof window !== "undefined") {
-    try {
-      const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const active = parsed.filter((p: CompanyProfile) => !p.isDeleted);
-          setCache(CACHE_KEY, active, 120000);
-          return active;
-        }
-      }
-    } catch (e) {
-      console.warn("Error reading company profiles from localStorage:", e);
-    }
-  }
-
-  if (!isFirebaseConfigured() || !db) {
-    return DEFAULT_COMPANY_PROFILES;
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PROFILES_DOC_ID);
-    const snap = await getDoc(docRef);
-    if (snap.exists() && Array.isArray(snap.data()?.profiles) && snap.data()?.profiles.length > 0) {
-      const activeProfiles = (snap.data().profiles as CompanyProfile[])
-        .filter((p) => !p.isDeleted)
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      setCache(CACHE_KEY, activeProfiles, 120000);
-      if (typeof window !== "undefined") {
-        try {
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(activeProfiles));
-        } catch { }
-      }
-      return activeProfiles;
-    }
-  } catch (err) {
-    console.error("Error fetching company profiles from Firestore:", err);
+  const data = await apiGetResource<CompanyProfile[]>("companyProfiles");
+  if (Array.isArray(data) && data.length > 0) {
+    const active = data
+      .filter((p) => !p.isDeleted)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    setCache(CACHE_KEY, active, 120000);
+    return active;
   }
 
   return DEFAULT_COMPANY_PROFILES;
 }
 
-/**
- * Real-time subscription to company profiles
- */
 export function subscribeCompanyProfiles(
   onUpdate: (profiles: CompanyProfile[]) => void
 ): Unsubscribe | null {
-  // Initial immediate local read for instant render
-  if (typeof window !== "undefined") {
-    try {
-      const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const active = parsed
-            .filter((p: CompanyProfile) => !p.isDeleted)
-            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-          onUpdate(active);
-        } else {
-          onUpdate(DEFAULT_COMPANY_PROFILES);
-        }
-      } else {
-        onUpdate(DEFAULT_COMPANY_PROFILES);
-      }
-    } catch {
-      onUpdate(DEFAULT_COMPANY_PROFILES);
-    }
-  } else {
-    onUpdate(DEFAULT_COMPANY_PROFILES);
+  onUpdate(DEFAULT_COMPANY_PROFILES);
+
+  if (typeof window === "undefined") {
+    return null;
   }
 
-  // Cross-component / Cross-tab listener
-  const handleLocalChange = (e: Event) => {
-    const customEvt = e as CustomEvent<CompanyProfile[]>;
-    if (customEvt.detail && Array.isArray(customEvt.detail)) {
-      const active = customEvt.detail
-        .filter((p) => !p.isDeleted)
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      setCache(CACHE_KEY, active, 120000);
-      onUpdate(active);
+  let active = true;
+
+  fetchCompanyProfiles(false).then((profiles) => {
+    if (active) onUpdate(profiles);
+  });
+
+  const handleChange = (e: Event) => {
+    const evt = e as CustomEvent<CompanyProfile[]>;
+    if (Array.isArray(evt.detail)) {
+      onUpdate(
+        evt.detail
+          .filter((p) => !p.isDeleted)
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      );
+    } else {
+      fetchCompanyProfiles(false).then((profiles) => {
+        if (active) onUpdate(profiles);
+      });
     }
   };
 
-  if (typeof window !== "undefined") {
-    window.addEventListener(EVENT_NAME, handleLocalChange);
-  }
+  window.addEventListener(EVENT_NAME, handleChange);
 
-  if (!isFirebaseConfigured() || !db) {
-    return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener(EVENT_NAME, handleLocalChange);
-      }
-    };
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PROFILES_DOC_ID);
-    const firestoreUnsub = onSnapshot(
-      docRef,
-      (snap) => {
-        if (snap.exists() && Array.isArray(snap.data()?.profiles) && snap.data()?.profiles.length > 0) {
-          const activeProfiles = (snap.data().profiles as CompanyProfile[])
-            .filter((p) => !p.isDeleted)
-            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-          setCache(CACHE_KEY, activeProfiles, 120000);
-          if (typeof window !== "undefined") {
-            try {
-              localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(activeProfiles));
-            } catch { }
-          }
-          onUpdate(activeProfiles);
-        } else {
-          onUpdate(DEFAULT_COMPANY_PROFILES);
-        }
-      },
-      (err) => {
-        console.warn("Firestore company profiles snapshot error, falling back to local:", err);
-      }
-    );
-
-    return () => {
-      firestoreUnsub();
-      if (typeof window !== "undefined") {
-        window.removeEventListener(EVENT_NAME, handleLocalChange);
-      }
-    };
-  } catch (err) {
-    console.error("Failed to subscribe to company profiles:", err);
-    return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener(EVENT_NAME, handleLocalChange);
-      }
-    };
-  }
+  return () => {
+    active = false;
+    window.removeEventListener(EVENT_NAME, handleChange);
+  };
 }
 
-/**
- * Save company profiles to Firestore & LocalStorage
- */
 export async function saveCompanyProfiles(
   profiles: CompanyProfile[],
-  userEmail?: string
+  _userEmail?: string
 ): Promise<{ success: boolean; error?: string }> {
-  const timestamp = new Date().toISOString();
-  const normalizedProfiles = profiles.map((p, idx) => ({
-    ...p,
-    order: idx,
-    updatedAt: timestamp,
-    updatedBy: userEmail || "admin",
-  }));
-
-  // 1. Immediately persist locally
-  if (typeof window !== "undefined") {
-    try {
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(normalizedProfiles));
-      window.dispatchEvent(
-        new CustomEvent(EVENT_NAME, { detail: normalizedProfiles })
-      );
-    } catch (e) {
-      console.warn("Failed to save company profiles to localStorage:", e);
-    }
-  }
-
-  setCache(CACHE_KEY, normalizedProfiles, 120000);
-
-  // 2. Persist to Firestore if configured
-  if (!isFirebaseConfigured() || !db) {
-    return {
-      success: true,
-    };
-  }
-
-  try {
-    const docRef = doc(db, SETTINGS_COLLECTION, PROFILES_DOC_ID);
-    await setDoc(
-      docRef,
-      {
-        profiles: normalizedProfiles,
-        updatedAt: timestamp,
-        updatedBy: userEmail || "admin",
-        status: "published",
-        isDeleted: false,
-      },
-      { merge: true }
-    );
-    clearCache(SETTINGS_COLLECTION);
-    return { success: true };
-  } catch (err: any) {
-    console.error("Failed to save company profiles to Firestore:", err);
+  const res = await apiPutResource<CompanyProfile[]>("companyProfiles", profiles);
+  if (!res.success) {
     return {
       success: false,
-      error: err?.message || "Failed to save company profiles to cloud database",
+      error: res.error || "Failed to save company profiles.",
     };
   }
+
+  const saved = Array.isArray(res.data) ? res.data : profiles;
+  clearCache(CACHE_KEY);
+  setCache(CACHE_KEY, saved, 120000);
+
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: saved }));
+  }
+
+  return { success: true };
 }

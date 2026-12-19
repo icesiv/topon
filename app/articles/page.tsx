@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ArticlesDirectory from "@/components/ArticlesDirectory";
-import { DEFAULT_ARTICLES, fetchArticles } from "@/lib/articles";
+import { DEFAULT_ARTICLES } from "@/lib/articles";
+import { getArticlesFromDb } from "@/lib/server/repositories";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -22,6 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ArticlesPage() {
-  const articles = await fetchArticles();
+  const articles = getArticlesFromDb(false);
   return <ArticlesDirectory initialArticles={articles.length > 0 ? articles : DEFAULT_ARTICLES} />;
 }

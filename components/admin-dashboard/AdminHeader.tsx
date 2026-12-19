@@ -45,9 +45,13 @@ const TAB_TITLES: Record<AdminTab, { title: string; description: string }> = {
     title: "Admin Team & Role Management",
     description: "Manage authorized admin users and permissions",
   },
+  logs: {
+    title: "Activity & Audit Log",
+    description: "Track every admin change with user, timestamp, location, and action details",
+  },
   system: {
-    title: "Firebase Configuration & Status",
-    description: "Verify Firestore project connections and sync health",
+    title: "SQLite Database Status",
+    description: "Inspect database health, record counts, seeding, and maintenance tools",
   },
   security: {
     title: "Admin Account & Security Settings",

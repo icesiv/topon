@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Lora } from "next/font/google";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import JSONLD from "@/components/JSONLD";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     "Ocean Freight FCL LCL",
     "Industrial Spares & Chemicals",
   ],
-  metadataBase: new URL("https://www.toponbd.com"),
+  metadataBase: new URL("https://toponbd.com"),
   authors: [{ name: "Top On Group Corporate Affairs" }],
   creator: "Top On Group",
   publisher: "Top On Group",
@@ -41,14 +42,11 @@ export const metadata: Metadata = {
     address: true,
     telephone: true,
   },
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Top On Group | Trusted Sourcing & Logistics Partner",
     description:
       "Empowering global trade through dependable general trading and compliant freight forwarding. Led by supply chain veteran Md. Abdullah Al Mamun.",
-    url: "https://www.toponbd.com",
+    url: "https://toponbd.com",
     siteName: "Top On Group",
     images: [
       {
@@ -82,7 +80,6 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -101,6 +98,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${headingFont.variable} scroll-smooth`}>
       <body className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-gold selection:text-brand-navy flex flex-col justify-between">
+        <GoogleAnalytics />
         <JSONLD />
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
