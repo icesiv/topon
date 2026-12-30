@@ -26,24 +26,33 @@ const PAGE_PATH = "/entities/express-topexpress";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Top Express Limited — C&F Customs & Express Logistics Bangladesh",
+  title: "Customs Clearing & Forwarding Agent (C&F) Bangladesh | Top Express",
   description:
-    "Licensed C&F customs brokerage (from Shahabuddin Enterprise, Est. 1990) and 64-district express B2B linehaul logistics across Bangladesh's ports and hubs.",
+    "Top Express Limited is a licensed customs clearing & forwarding (C&F) agent and company in Bangladesh serving Chittagong, Dhaka, Mongla & Benapole ports.",
   path: PAGE_PATH,
   absoluteTitle: true,
   image: "/images/topexpress_hero.jpg",
   imageAlt:
-    "Top Express Limited — Licensed C&F customs brokerage and nationwide express logistics in Bangladesh",
+    "Top Express Limited — Licensed customs clearing & forwarding (C&F) agent and company in Bangladesh",
   keywords: [
-    "Top Express Limited",
-    "Customs Clearing & Forwarding Bangladesh",
+    "Customs Clearing & Forwarding Agent Bangladesh",
+    "Customs Clearing & Forwarding Company Bangladesh",
     "C&F Agent Bangladesh",
+    "C&F Company Bangladesh",
     "C&F Agent Chittagong Port",
-    "Express Courier Bangladesh",
-    "B2B Linehaul Logistics Dhaka",
+    "C&F Agent Chattogram",
+    "C&F Agent Dhaka Airport HSIA",
+    "C&F Agent Kamalapur ICD",
+    "C&F Agent Benapole",
+    "C&F Agent Mongla Port",
+    "Licensed Customs Broker Bangladesh",
+    "Import Customs Clearance Bangladesh",
+    "Export Customs Clearance Bangladesh",
+    "ASYCUDA World Bill of Entry",
+    "Customs Clearing Agent for Import",
+    "Top Express Limited",
     "Shahabuddin Enterprise 1990",
-    "Bonded Transit Bangladesh",
-    "64 District Delivery Bangladesh",
+    "Bonded Transit & Linehaul Logistics",
     "Top On Group",
   ],
 });
@@ -282,10 +291,10 @@ export default function TopExpressPage() {
               Evolved from Shahabuddin Enterprise (Est. 1990)
             </span>
             <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B2240] leading-tight">
-              Top Express Limited: Customs Clearing (C&amp;F) &amp; Express Logistics in Bangladesh
+              Customs Clearing &amp; Forwarding (C&amp;F) Agent &amp; Company in Bangladesh — Top Express Limited
             </h1>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Top Express Limited combines over three decades of licensed <strong>Customs Clearing &amp; Forwarding (C&amp;F)</strong> heritage—originating from Shahabuddin Enterprise in 1990—with a disciplined <strong>express courier and B2B linehaul fleet</strong> connecting every industrial hub in Bangladesh. From port release at Chittagong, Mongla, Benapole, and Dhaka Airport to final factory delivery, cargo moves securely on schedule.
+              Top Express Limited is a licensed <strong>Customs Clearing &amp; Forwarding (C&amp;F) agent and company in Bangladesh</strong>—evolved from Shahabuddin Enterprise (Est. 1990)—handling import and export customs clearance paired with a disciplined <strong>express courier and B2B linehaul fleet</strong> across all 64 districts. From Chittagong Port, Mongla, Benapole, Dhaka Airport (HSIA), Kamalapur ICD, and Pangaon to your factory gate, cargo clears with zero demurrage.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">

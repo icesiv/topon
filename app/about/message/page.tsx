@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import EntityBreadcrumb from "@/components/EntityBreadcrumb";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   Sparkles,
   Award,
@@ -22,11 +24,27 @@ import {
   HeartHandshake,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Message from the Group CEO | Md. Abdullah Al Mamun - Top On Group",
+const PAGE_PATH = "/about/message";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Message from Md. Abdullah Al Mamun — Group CEO | Top On Group",
   description:
-    "Official executive address to clients, partners, and stakeholders from Md. Abdullah Al Mamun, Group Chief Executive Officer of Top On Group.",
-};
+    "Official address from Md. Abdullah Al Mamun, Group Chief Executive Officer of Top On Group, on trust, trade compliance, and supply chain vision.",
+  path: PAGE_PATH,
+  absoluteTitle: true,
+  type: "article",
+  image: "/images/profile/profile01.jpg",
+  imageWidth: 800,
+  imageHeight: 800,
+  imageAlt: "Md. Abdullah Al Mamun — Group Chief Executive Officer, Top On Group",
+  authors: ["Md. Abdullah Al Mamun"],
+  keywords: [
+    "Md. Abdullah Al Mamun",
+    "Message from Group CEO Top On Group",
+    "Group Chief Executive Officer Top On Group",
+    "Abdullah Al Mamun Top On Group",
+  ],
+});
 
 const STRATEGIC_PILLARS = [
   {
@@ -68,8 +86,11 @@ export default function MessageFromCEOPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-serif text-white tracking-tight">
-            Message from the{" "}
-            <span className="text-gold-light-gradient">Group Chief Executive Officer</span>
+            Message from{" "}
+            <span className="text-gold-light-gradient">Md. Abdullah Al Mamun</span>{" "}
+            <span className="block text-xl sm:text-2xl lg:text-3xl mt-2 text-slate-200 font-normal">
+              Group Chief Executive Officer — Top On Group
+            </span>
           </h1>
 
           <p className="max-w-2xl mx-auto text-slate-200 text-sm sm:text-base leading-relaxed font-light">
@@ -77,6 +98,14 @@ export default function MessageFromCEOPage() {
           </p>
         </div>
       </section>
+
+      <EntityBreadcrumb
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Message from Md. Abdullah Al Mamun", path: PAGE_PATH },
+        ]}
+      />
 
       {/* 2. Main Executive Letter & Profile Layout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -302,7 +331,7 @@ export default function MessageFromCEOPage() {
                     <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
                   </Link>
                   <Link
-                    href="/divisions"
+                    href="/entities"
                     className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors"
                   >
                     <span>Explore Group Entities</span>

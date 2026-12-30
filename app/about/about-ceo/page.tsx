@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import EntityBreadcrumb from "@/components/EntityBreadcrumb";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 import {
   Sparkles,
   Award,
@@ -21,10 +23,44 @@ import {
   BadgeCheck,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About the Group CEO | Md. Abdullah Al Mamun - Top On Group",
+const PAGE_PATH = "/about/about-ceo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Md. Abdullah Al Mamun — Group Chief Executive Officer | Top On Group",
   description:
-    "Biography, professional profile, executive address, and credentials of Md. Abdullah Al Mamun (CSCM, ITP, CACC), Group Chief Executive Officer of Top On Group.",
+    "Md. Abdullah Al Mamun (CSCM, ITP, CACC) is Group Chief Executive Officer of Top On Group — former Walton Group Executive Director, 15+ years in SCM & C&F.",
+  path: PAGE_PATH,
+  absoluteTitle: true,
+  type: "profile",
+  image: "/images/profile/profile01.jpg",
+  imageWidth: 800,
+  imageHeight: 800,
+  imageAlt: "Md. Abdullah Al Mamun — Group Chief Executive Officer, Top On Group",
+  keywords: [
+    "Md. Abdullah Al Mamun",
+    "Abdullah Al Mamun",
+    "Md. Abdullah Al Mamun Group CEO",
+    "Md. Abdullah Al Mamun Top On Group",
+    "Group Chief Executive Officer Top On Group",
+    "Md. Abdullah Al Mamun Walton Group",
+    "CEO Top Express Limited",
+    "CEO Daily Shipping & Logistics",
+    "CSCM Bangladesh",
+    "ITP NBR Bangladesh",
+    "Supply Chain Leader Bangladesh",
+  ],
+});
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}${PAGE_PATH}#profilepage`,
+  url: `${SITE_URL}${PAGE_PATH}`,
+  name: "Md. Abdullah Al Mamun — Group Chief Executive Officer, Top On Group",
+  description:
+    "Official biography, credentials, professional memberships, and executive profile of Md. Abdullah Al Mamun, Group Chief Executive Officer of Top On Group.",
+  mainEntity: { "@id": `${SITE_URL}/#ceo` },
+  about: { "@id": `${SITE_URL}/#ceo` },
 };
 
 const trainings = [
@@ -91,21 +127,37 @@ const associations = [
 export default function MessageFromEntrepreneurPage() {
   return (
     <div className="space-y-16 sm:space-y-24 pb-20 bg-slate-50 text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
+
       {/* 1. Header Hero */}
       <section className="relative py-20 dark-segment border-b border-brand-gold/20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Executive Leadership Profile &amp; Address</span>
+            <span>Executive Leadership Profile &amp; Biography</span>
           </div>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold font-serif text-white tracking-tight">
-            About the <span className="text-gold-light-gradient">Group CEO</span>
+            Md. Abdullah Al Mamun{" "}
+            <span className="block text-xl sm:text-3xl lg:text-4xl mt-2 text-gold-light-gradient">
+              Group Chief Executive Officer — Top On Group
+            </span>
           </h1>
           <p className="max-w-2xl mx-auto text-slate-200 text-sm sm:text-base leading-relaxed font-light">
             Visionary leadership, 15+ years of supply chain governance, regulatory mastery, and institutional stewardship.
           </p>
         </div>
       </section>
+
+      <EntityBreadcrumb
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Md. Abdullah Al Mamun — Group CEO", path: PAGE_PATH },
+        ]}
+      />
 
       {/* 2. Main Executive Profile & Biography */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

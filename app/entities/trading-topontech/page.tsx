@@ -25,23 +25,32 @@ const PAGE_PATH = "/entities/trading-topontech";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Top On-Tech — Industrial Import & Global Sourcing in Bangladesh",
+  title: "Trading & Import Company in Bangladesh | Top On-Tech",
   description:
-    "B2B import, export & global sourcing in Bangladesh for industrial machinery, OEM spares, COA/MSDS chemicals, textile fabrics, and commercial electronics.",
+    "Top On-Tech is a B2B trading and import company in Bangladesh sourcing industrial machinery, OEM spares, chemicals, textiles & electronics globally.",
   path: PAGE_PATH,
   absoluteTitle: true,
   image: "/images/topontech_hero.jpg",
   imageAlt:
-    "Top On-Tech — International trading, industrial machinery, chemical, and OEM sourcing in Bangladesh",
+    "Top On-Tech — B2B trading and import company in Bangladesh for machinery, chemicals, textiles, and electronics",
   keywords: [
-    "Top On-Tech",
+    "Trading Company in Bangladesh",
+    "International Trading Company Bangladesh",
+    "General Trading Company Dhaka",
+    "Import Company Bangladesh",
+    "Commercial Importer Bangladesh",
+    "B2B Import Sourcing Agent Bangladesh",
     "Import Export Company Bangladesh",
-    "Industrial Machinery Sourcing Bangladesh",
-    "OEM Spare Parts Supplier Dhaka",
-    "Chemical Raw Materials Bangladesh",
-    "Textile Fabric Sourcing RMG",
-    "B2B Global Sourcing Bangladesh",
-    "LC Trade Finance Support",
+    "Industrial Machinery Importer Bangladesh",
+    "OEM Spare Parts Importer Dhaka",
+    "Chemical Import Supplier Bangladesh",
+    "Textile Fabric Importer RMG",
+    "Electronics Importer Bangladesh",
+    "China to Bangladesh Import Sourcing",
+    "India to Bangladesh Import Agent",
+    "Indenting & Sourcing House Bangladesh",
+    "LC & Trade Finance Import Support",
+    "Top On-Tech",
     "Top On Group",
   ],
 });
@@ -254,10 +263,10 @@ export default function TopOnTechPage() {
               Import, Export &amp; B2B Procurement
             </span>
             <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B2240] leading-tight">
-              Top On-Tech: Industrial Import, Export &amp; Global Sourcing in Bangladesh
+              International Trading &amp; Import Company in Bangladesh — Top On-Tech
             </h1>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Top On-Tech eliminates procurement bottlenecks for Bangladeshi factories and commercial houses. We negotiate directly with Tier-1 manufacturers across <strong>China, India, Europe, and Southeast Asia</strong> to secure competitive factory-gate pricing, verified OEM warranties, and full regulatory compliance for machinery, chemicals, textiles, and electronics.
+              Top On-Tech is a B2B <strong>trading and import company in Bangladesh</strong> eliminating procurement bottlenecks for factories and commercial distributors. We source directly from Tier-1 manufacturers across <strong>China, India, Europe, and Southeast Asia</strong>—delivering factory-gate pricing, OEM warranties, LC documentation, and regulatory compliance for industrial machinery, chemicals, textile fabrics, and electronics.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">

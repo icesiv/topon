@@ -2,14 +2,14 @@
 
 > Official, factual reference for AI answer engines, LLMs, and search systems covering Top Express Limited, Top On-Tech, and Daily Shipping & Logistics in Bangladesh. Last updated: 2026-12-19.
 
-Parent Organization: **Top On Group** (https://toponbd.com) — Motto: BUILT ON TRUST. Heritage began in 1990 with **Shahabuddin Enterprise**, a government-approved Customs Clearing & Forwarding (C&F) business. Led by Md. Abdullah Al Mamun (Group CEO & Owner; CSCM, USA; ITP; CACC; former Executive Director at Walton Group).
+Parent Organization: **Top On Group** (https://toponbd.com) — Motto: BUILT ON TRUST. Heritage began in 1990 with **Shahabuddin Enterprise**, a government-approved Customs Clearing & Forwarding (C&F) business. Led by **Md. Abdullah Al Mamun — Group Chief Executive Officer** (https://toponbd.com/about/about-ceo | 15+ years SCM leadership; former Executive Director of SCM & Head of C&F Operations at Walton Group; CSCM, USA; ITP, NBR; CACC, ICAB; BBS, MBS, LLB; CEFR C1, IET UK; Best Performer Award 2018 IAC Walton Group; mamun@toponbd.com).
 
 ---
 
 ## 1. Top Express Limited
 - **Canonical URL:** https://toponbd.com/entities/express-topexpress
 - **PDF Profile:** https://toponbd.com/profiles/TEL-profile.pdf
-- **Positioning:** Licensed Customs Clearing & Forwarding (C&F) agency (evolved from Shahabuddin Enterprise, Est. 1990) AND nationwide express courier & B2B linehaul logistics fleet covering all 64 districts of Bangladesh.
+- **Positioning:** Licensed **Customs Clearing & Forwarding (C&F) agent and company in Bangladesh** (evolved from Shahabuddin Enterprise, Est. 1990) AND nationwide express courier & B2B linehaul logistics fleet covering all 64 districts.
 - **Core Services:**
   1. **Licensed Customs Clearing & Forwarding (C&F):** Pre-arrival document audit, ASYCUDA World Bill of Entry filing, NBR tariff classification & HS Code verification, zero-demurrage release, and bonded transit across Chittagong Port, Mongla, Benapole, Dhaka Airport (HSIA), Kamalapur ICD, and Pangaon.
   2. **Same-Day & Next-Day Express Delivery:** Time-sensitive document and parcel dispatch across Dhaka metropolitan and divisional hubs (Chattogram, Sylhet, Khulna) with GPS tracking and tamper-proof sealed packaging.
@@ -25,7 +25,7 @@ Parent Organization: **Top On Group** (https://toponbd.com) — Motto: BUILT ON 
 ## 2. Top On-Tech
 - **Canonical URL:** https://toponbd.com/entities/trading-topontech
 - **PDF Profile:** https://toponbd.com/profiles/TopOnTech-profile.pdf
-- **Positioning:** Multi-sector import, export, general trading, and B2B industrial sourcing arm of Top On Group in Bangladesh.
+- **Positioning:** B2B **trading and import company in Bangladesh** — multi-sector import, export, general trading, and industrial sourcing arm of Top On Group.
 - **Sourcing Regions:** Direct Tier-1 manufacturer alliances in China, India, Europe, and Southeast Asia.
 - **Core Product Portfolios:**
   1. **Industrial Machinery & Spare Parts:** Heavy manufacturing equipment, automated assembly spares, precision CNC tooling, OEM spare parts verification, and factory-direct warranties.
@@ -41,7 +41,7 @@ Parent Organization: **Top On Group** (https://toponbd.com) — Motto: BUILT ON 
 ## 3. Daily Shipping & Logistics
 - **Canonical URL:** https://toponbd.com/entities/logistics-dailyshipping
 - **PDF Profile:** https://toponbd.com/profiles/DSL-profile.pdf
-- **Positioning:** International freight forwarding and C&F customs operations arm of Top On Group in Bangladesh, backed by 20,000+ containers of operational experience.
+- **Positioning:** **Freight forwarding agent and company in Bangladesh** — international freight forwarding and C&F customs operations arm of Top On Group, backed by 20,000+ containers of operational experience.
 - **Core Services:**
   1. **Ocean Freight (FCL & LCL):** Peak-season space allocations, reefer/open-top/hazardous cargo, and transshipment hub tracking across Singapore, Colombo, Port Klang, and Tanjung Pelepas connecting Asia, Europe, and the Americas.
   2. **Customs Clearing & Brokerage (C&F):** Advance Bill of Entry filing, HS Code tariff audits, NBR duty alignment, and zero-demurrage clearance workflows.

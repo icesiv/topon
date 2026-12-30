@@ -26,23 +26,31 @@ const PAGE_PATH = "/entities/logistics-dailyshipping";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Daily Shipping & Logistics — Freight & C&F in Bangladesh",
+  title: "Freight Forwarding Agent & Company Bangladesh | Daily Shipping",
   description:
-    "Ocean freight (FCL/LCL), air cargo, multimodal haulage & C&F clearance across 5 Bangladesh customs desks. 20,000+ containers managed, 2–4h quotes.",
+    "Daily Shipping & Logistics is a freight forwarding agent & company in Bangladesh for ocean (FCL/LCL), air cargo, multimodal & C&F port clearance.",
   path: PAGE_PATH,
   absoluteTitle: true,
   image: "/images/dailyshipping_hero.jpg",
   imageAlt:
-    "Daily Shipping & Logistics — Ocean freight forwarding, air cargo, and C&F clearance at Chittagong Port",
+    "Daily Shipping & Logistics — Freight forwarding agent and company in Bangladesh for ocean, air, and C&F",
   keywords: [
-    "Daily Shipping & Logistics",
+    "Freight Forwarding Agent Bangladesh",
     "Freight Forwarding Company Bangladesh",
-    "Ocean Freight FCL LCL Bangladesh",
-    "Chittagong Port Freight Forwarder",
-    "Air Cargo Logistics Dhaka HSIA",
-    "Customs Clearing C&F Chittagong",
-    "Multimodal Logistics Bangladesh",
-    "Off-Dock ICD Chittagong",
+    "International Freight Forwarder Bangladesh",
+    "Freight Forwarder Chittagong Port",
+    "Freight Forwarder Chattogram",
+    "Freight Forwarding Company Dhaka",
+    "Ocean Freight Forwarding FCL LCL",
+    "Sea Freight Agent Bangladesh",
+    "Air Freight Forwarding Agent Dhaka HSIA",
+    "Import Export Freight Forwarder",
+    "Cargo Forwarding Company Bangladesh",
+    "Shipping Agent Bangladesh",
+    "Door to Door Freight Forwarding Bangladesh",
+    "Customs Clearing & Freight Forwarding Company",
+    "Multimodal Logistics Company Bangladesh",
+    "Daily Shipping & Logistics",
     "Top On Group",
   ],
 });
@@ -256,10 +264,10 @@ export default function DailyShippingPage() {
               Port Mastery &amp; Compliance
             </span>
             <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#0B2240] leading-tight">
-              Daily Shipping &amp; Logistics: Freight Forwarding &amp; C&amp;F in Bangladesh
+              Freight Forwarding Agent &amp; Company in Bangladesh — Daily Shipping &amp; Logistics
             </h1>
             <p className="text-slate-600 text-sm leading-relaxed">
-              With dedicated operational desks across <strong>Chittagong Port, Mongla Port, Dhaka Airport (HSIA), Kamalapur ICD, Pangaon ICT, and Benapole</strong>, Daily Shipping &amp; Logistics coordinates ocean freight (FCL/LCL), air cargo, advance Bill of Entry filing, and HS Code tariff verification to minimize port detention and demurrage.
+              Daily Shipping &amp; Logistics is a technology-driven <strong>freight forwarding agent and company in Bangladesh</strong> serving importers and exporters across <strong>Chittagong Port, Mongla Port, Dhaka Airport (HSIA), Kamalapur ICD, Pangaon ICT, and Benapole</strong>. We manage ocean freight (FCL/LCL), air cargo, multimodal haulage, advance Bill of Entry filing, and HS Code verification backed by 20,000+ containers of operational experience.
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-xs pt-2">

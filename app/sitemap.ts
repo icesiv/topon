@@ -116,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/about/about-ceo`,
       lastModified: staticLastMod,
       changeFrequency: "monthly",
-      priority: 0.75,
+      priority: 0.9,
     },
     {
       url: `${SITE_URL}/about/message`,

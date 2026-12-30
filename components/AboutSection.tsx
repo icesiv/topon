@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 const SECTORS = [
-  { label: "Customs Clearing & Forwarding (CNG)", shortLabel: "Customs & C&F", icon: FileCheck2 },
+  { label: "Customs Clearing & Forwarding (C&F)", shortLabel: "Customs & C&F", icon: FileCheck2 },
   { label: "Freight Forwarding Logistics", shortLabel: "Freight Logistics", icon: Ship },
   { label: "Trading, Import, Sourcing & Distribution", shortLabel: "Trading & Sourcing", icon: Globe },
   { label: "Business Advisory Professional Services", shortLabel: "Business Advisory", icon: PackageCheck },
